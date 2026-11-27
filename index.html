@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PRIMA QOE — Artisanal Sambal Kecombrang &amp; Handcrafted Gourmet Delicacies</title>
+  <style>
+    :root {
+      --bg-void: #0b0b0c;
+      --bg-base: #121213;
+      --bg-surface: #18181a;
+      --bg-surface-2: #202023;
+      --gold: #e5c158;
+      --gold-bright: #f2d06b;
+      --gold-tint: rgba(229, 193, 88, 0.14);
+      --gold-border: rgba(229, 193, 88, 0.24);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --text-primary: #f5f4f0;
+      --text-secondary: #a8a49c;
+      --text-muted: #76726a;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --radius-pill: 999px;
+      --shadow-card: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Roboto', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top right, rgba(229, 193, 88, 0.07), transparent 38%), var(--bg-void);
+      color: var(--text-primary);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    button, input { font-family: inherit; }
+
+    .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+    /* Header */
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(14, 14, 15, 0.92); backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; height: 76px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-logo { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; border: 2px solid var(--gold); background: #fff; }
+    .brand-title-row { display: flex; align-items: center; gap: 8px; }
+    .brand-name { font-size: 16px; font-weight: 700; letter-spacing: 0.08em; color: var(--gold); }
+    .brand-tag { font-size: 9px; font-weight: 700; letter-spacing: 0.08em; padding: 2px 7px; border-radius: var(--radius-pill); background: var(--gold); color: #141414; text-transform: uppercase; }
+    .brand-sub { font-size: 10px; letter-spacing: 0.1em; color: var(--text-secondary); text-transform: uppercase; margin-top: 2px; }
+
+    .nav-pills {
+      display: flex; align-items: center; gap: 6px;
+      background: var(--bg-surface); padding: 5px;
+      border-radius: var(--radius-pill); border: 1px solid var(--border-subtle);
+    }
+    .nav-pill { padding: 8px 18px; border-radius: var(--radius-pill); font-size: 13px; font-weight: 500; color: var(--text-secondary); transition: all 0.2s ease; }
+    .nav-pill:hover { color: var(--text-primary); }
+    .nav-pill.active { background: var(--gold-tint); color: var(--gold); border: 1px solid var(--gold-border); }
+
+    .btn-admin {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 9px 18px; border-radius: var(--radius-pill);
+      background: #1d1d20; border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--text-primary); font-size: 13px; font-weight: 500; transition: all 0.2s ease;
+    }
+    .btn-admin svg { color: var(--gold); }
+    .btn-admin:hover { background: var(--gold-tint); border-color: var(--gold-border); color: var(--gold); }
+
+    /* Announcement Strip */
+    .announce-bar { background: #141310; border-bottom: 1px solid var(--border-subtle); font-size: 12px; color: var(--text-secondary); }
+    .announce-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; }
+    .announce-left { display: flex; align-items: center; gap: 8px; }
+    .dot-gold { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); display: inline-block; }
+    .announce-left strong { color: var(--gold); font-weight: 600; }
+    .announce-right { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; }
+    .announce-right span { display: inline-flex; align-items: center; gap: 7px; }
+    .announce-right svg { color: var(--gold); flex-shrink: 0; }
+
+    /* Hero */
+    .hero { padding: 54px 0 50px; border-bottom: 1px solid var(--border-subtle); }
+    .hero-grid { display: grid; grid-template-columns: 1.35fr 0.85fr; gap: 36px; align-items: center; }
+    .eyebrow-pill {
+      display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px;
+      border-radius: var(--radius-pill); background: var(--bg-surface); border: 1px solid var(--gold-border);
+      font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 20px;
+    }
+    .eyebrow-pill span { color: var(--text-secondary); font-weight: 500; }
+    .hero-title { font-size: clamp(30px, 4.2vw, 48px); font-weight: 700; line-height: 1.12; letter-spacing: -0.02em; margin-bottom: 18px; }
+    .hero-desc { font-size: 15px; color: var(--text-secondary); max-width: 560px; margin-bottom: 28px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 32px; }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 10px; padding: 13px 24px;
+      border-radius: var(--radius-pill); background: var(--gold); color: #141414;
+      font-size: 14px; font-weight: 700; transition: transform 0.15s ease, background 0.2s ease;
+    }
+    .btn-primary:hover { background: var(--gold-bright); transform: translateY(-1px); }
+    .btn-outline-green {
+      display: inline-flex; align-items: center; gap: 10px; padding: 13px 22px;
+      border-radius: var(--radius-pill); background: rgba(52, 211, 153, 0.08);
+      border: 1px solid rgba(52, 211, 153, 0.35); color: #6ee7b7;
+      font-size: 14px; font-weight: 600; transition: all 0.2s ease;
+    }
+    .btn-outline-green:hover { background: rgba(52, 211, 153, 0.16); border-color: #6ee7b7; }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border-subtle);
+    }
+    .metric-item { display: flex; align-items: center; gap: 10px; }
+    .metric-icon {
+      width: 32px; height: 32px; border-radius: 10px;
+      background: rgba(229, 193, 88, 0.08);
+      border: 1px solid rgba(229, 193, 88, 0.2);
+      display: grid; place-items: center; color: var(--gold); flex-shrink: 0;
+    }
+    .metric-item strong { display: block; font-size: 13px; color: var(--text-primary); }
+    .metric-item span { display: block; font-size: 11px; color: var(--text-muted); }
+
+    /* Bingkai Lingkaran Produk dengan Gradasi Warna Emas-Obsidian */
+    .hero-visual-wrap { display: flex; justify-content: center; }
+    .hero-circle-card {
+      position: relative;
+      width: 370px;
+      height: 370px;
+      border-radius: 50%;
+      padding: 5px;
+      background: linear-gradient(135deg, #f5d77f 0%, #c89d32 32%, #2c2414 66%, #e5c158 100%);
+      box-shadow: 0 0 50px rgba(229, 193, 88, 0.24), 0 24px 70px rgba(0, 0, 0, 0.72);
+    }
+    .hero-circle-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      padding: 8px;
+      background: radial-gradient(circle, rgba(229, 193, 88, 0.16), #0d0d0f 75%);
+    }
+    .hero-circle-card img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+    .hero-floating-badge {
+      position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); width: 88%;
+      background: rgba(18, 18, 19, 0.94); backdrop-filter: blur(10px);
+      border: 1px solid var(--gold-border); border-radius: var(--radius-md);
+      padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .hero-floating-badge strong { display: block; font-size: 13px; }
+    .hero-floating-badge span { display: block; font-size: 11px; color: var(--text-secondary); }
+    .hero-floating-price { font-size: 15px; font-weight: 700; color: var(--gold); white-space: nowrap; }
+
+    /* Section & Cards */
+    .section { padding: 58px 0; }
+    .section-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 28px; }
+    .section-kicker { display: inline-flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+    .section-title { font-size: clamp(24px, 3vw, 32px); font-weight: 700; margin-bottom: 6px; }
+    .section-sub { font-size: 14px; color: var(--text-secondary); max-width: 540px; }
+    .search-box { position: relative; width: 300px; max-width: 100%; }
+    .search-box svg { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--text-muted); }
+    .search-box input {
+      width: 100%; padding: 11px 16px 11px 40px; border-radius: var(--radius-pill);
+      background: var(--bg-surface); border: 1px solid var(--border-subtle);
+      color: var(--text-primary); font-size: 13px; outline: none;
+    }
+    .search-box input:focus { border-color: var(--gold-border); }
+
+    .product-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+    .product-card {
+      background: var(--bg-surface); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg); overflow: hidden; display: flex; flex-direction: column;
+      transition: transform 0.2s ease, border-color 0.2s ease; box-shadow: var(--shadow-card);
+    }
+    .product-card:hover { transform: translateY(-4px); border-color: var(--gold-border); }
+    .card-media { position: relative; height: 225px; background: #101011; overflow: hidden; }
+    .card-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.35s ease; }
+    .product-card:hover .card-media img { transform: scale(1.03); }
+    .card-badge-left {
+      position: absolute; top: 12px; left: 12px; padding: 4px 10px; border-radius: var(--radius-pill);
+      background: rgba(18, 18, 19, 0.88); border: 1px solid var(--gold-border);
+      color: var(--gold); font-size: 11px; font-weight: 600;
+    }
+    .card-badge-left.gold-solid { background: var(--gold); color: #141414; border-color: var(--gold); }
+    .card-badge-right {
+      position: absolute; top: 12px; right: 12px; padding: 4px 10px; border-radius: var(--radius-pill);
+      background: rgba(18, 18, 19, 0.88); border: 1px solid var(--border-subtle); font-size: 11px;
+    }
+    .card-body { padding: 18px 20px 20px; display: flex; flex-direction: column; flex: 1; }
+    .card-meta { display: flex; justify-content: space-between; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+    .card-title { font-size: 17px; font-weight: 700; margin-bottom: 8px; }
+    .card-desc { font-size: 13px; color: var(--text-secondary); margin-bottom: 16px; flex: 1; }
+    .card-price-row { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 14px; }
+    .card-price { font-size: 20px; font-weight: 700; color: var(--gold); }
+    .card-stock { font-size: 11px; color: var(--text-muted); }
+    .btn-card {
+      display: block; width: 100%; text-align: center; padding: 11px 16px;
+      border-radius: var(--radius-pill); background: var(--gold); color: #141414;
+      font-size: 13px; font-weight: 700; transition: background 0.2s ease;
+    }
+    .btn-card:hover { background: var(--gold-bright); }
+
+    /* Craft Section */
+    .craft-section { background: #101011; border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle); }
+    .craft-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 38px; align-items: center; margin-bottom: 28px; }
+    .craft-image-box { position: relative; border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--border-subtle); }
+    .craft-image-box img { width: 100%; height: 310px; object-fit: cover; }
+    .craft-caption { position: absolute; left: 16px; right: 16px; bottom: 16px; background: rgba(16, 16, 17, 0.9); border: 1px solid var(--gold-border); border-radius: var(--radius-md); padding: 12px 16px; }
+    .craft-caption span { display: block; font-size: 10px; font-weight: 700; color: var(--gold); text-transform: uppercase; }
+    .craft-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 20px; }
+    .craft-stat { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 14px 16px; }
+    .craft-stat strong { display: block; font-size: 22px; color: var(--gold); }
+    .craft-stat span { font-size: 12px; color: var(--text-secondary); }
+    .pillars-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .pillar-card { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 22px; }
+    .pillar-icon { width: 34px; height: 34px; border-radius: 50%; background: var(--gold-tint); border: 1px solid var(--gold-border); display: grid; place-items: center; color: var(--gold); margin-bottom: 14px; }
+    .pillar-card h3 { font-size: 16px; margin-bottom: 8px; }
+    .pillar-card p { font-size: 13px; color: var(--text-secondary); }
+
+    .admin-strip { background: #111112; border-bottom: 1px solid var(--border-subtle); padding: 14px 0; }
+    .admin-strip-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; font-size: 12px; color: var(--text-secondary); }
+    .admin-strip-btn { padding: 7px 14px; border-radius: var(--radius-pill); background: var(--bg-surface-2); border: 1px solid var(--gold-border); color: var(--gold); font-size: 12px; font-weight: 600; }
+
+    footer { background: #0a0a0b; padding: 48px 0 28px; }
+    .footer-grid { display: grid; grid-template-columns: 1.3fr 1.1fr 0.9fr 1fr; gap: 32px; padding-bottom: 32px; border-bottom: 1px solid var(--border-subtle); }
+    .footer-brand-title { font-size: 16px; font-weight: 700; color: var(--gold); margin-bottom: 12px; }
+    .footer-text { font-size: 13px; color: var(--text-secondary); margin-bottom: 12px; }
+    .footer-col h4 { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 14px; }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 13px; color: var(--text-secondary); }
+    .footer-links a:hover { color: var(--gold); }
+    .footer-wa-box { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 12px 14px; margin-top: 10px; display: block; }
+    .footer-wa-box strong { display: block; font-size: 12px; color: var(--gold); margin-bottom: 4px; }
+    .footer-wa-box span { font-size: 11px; color: var(--text-secondary); }
+    .footer-pill { display: inline-block; margin-top: 10px; padding: 6px 12px; border-radius: var(--radius-pill); background: var(--bg-surface); border: 1px solid var(--gold-border); font-size: 11px; color: var(--gold); }
+    .footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-top: 20px; font-size: 11px; color: var(--text-muted); }
+
+    @media (max-width: 980px) {
+      .hero-grid, .craft-grid { grid-template-columns: 1fr; }
+      .product-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .topbar-inner { flex-wrap: wrap; height: auto; padding: 12px 0; }
+      .nav-pills { order: 3; width: 100%; justify-content: center; overflow-x: auto; }
+      .product-grid, .pillars-grid, .craft-stats, .footer-grid, .hero-metrics { grid-template-columns: 1fr; }
+      .hero-circle-card { width: 290px; height: 290px; }
+    }
+
+        .product-card, .pillar-card {
+      background: linear-gradient(155deg, #1e1c17 0%, #161619 52%, #111113 100%);
+      border: 1px solid rgba(229, 193, 88, 0.14);
+      transition: transform 0.2s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+        .product-card:hover, .pillar-card:hover {
+      border-color: rgba(229, 193, 88, 0.36);
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.6), 0 0 26px rgba(229, 193, 88, 0.08);
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/images/logo_prima_qoe.jpg" alt="PRIMA QOE Logo" class="brand-logo" />
+        <div>
+          <div class="brand-title-row">
+            <span class="brand-name">PRIMA QOE</span>
+            <span class="brand-tag">Artisanal</span>
+          </div>
+          <div class="brand-sub">Sambal Kecombrang &amp; Gourmet Snacks</div>
+        </div>
+      </a>
+
+      <nav class="nav-pills" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-pill active">Home</a>
+        <a href="products.html" class="nav-pill">Products</a>
+        <a href="about.html" class="nav-pill">About Us</a>
+        <a href="contact.html" class="nav-pill">Contact</a>
+      </nav>
+
+      <a href="admin-login.html" class="btn-admin">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        Admin Portal
+      </a>
+    </div>
+  </header>
+
+  <div class="announce-bar">
+    <div class="container announce-inner">
+      <div class="announce-left">
+        <span class="dot-gold"></span>
+        <span><strong>Direct Concierge Service:</strong> No impersonal automated carts. Fresh batch hand-bottling on order.</span>
+      </div>
+      <div class="announce-right">
+        <span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+          Express Nationwide Dispatch
+        </span>
+        <span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          WhatsApp: +62 812-8899-7700
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow-pill">
+            <span class="dot-gold"></span>
+            PRIMA QOE ARTISANAL GASTRONOMY <span>/ Small-Batch Reserve</span>
+          </div>
+          <h1 class="hero-title">Artisanal Sambal Kecombrang &amp; Handcrafted Gourmet Delicacies</h1>
+          <p class="hero-desc">
+            Authentic Indonesian culinary heritage elevated through contemporary gastronomy and premium ingredients. Hand-picked wild torch ginger flowers, slow-cooked in small copper kettles with zero artificial preservatives.
+          </p>
+          <div class="hero-actions">
+            <a href="products.html" class="btn-primary">
+              Explore Products
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </a>
+            <a href="https://wa.me/6281288997700?text=Hello%20PRIMA%20QOE%20Concierge%2C%20I%20would%20like%20to%20inquire%20about%20today's%20fresh%20batch." target="_blank" rel="noopener" class="btn-outline-green">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              Direct WhatsApp Concierge
+            </a>
+          </div>
+
+                    <div class="hero-metrics">
+            <div class="metric-item">
+              <div class="metric-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c-4-2.2-6.5-5.8-6.5-10 0-3 2.5-6.5 6.5-8 4 1.5 6.5 5 6.5 8 0 4.2-2.5 7.8-6.5 10z"/><path d="M12 21V9"/><path d="M12 14l3-2.5"/><path d="M12 12l-3-2"/></svg>
+              </div>
+              <div><strong>100% Fresh</strong><span>Wild Torch Ginger</span></div>
+            </div>
+            <div class="metric-item">
+              <div class="metric-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14h12v2a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3v-2z"/><path d="M16 14h5"/><path d="M7 10c0-1 .8-1.6.8-2.5S7 6 7 5"/><path d="M10.5 10c0-1 .8-1.6.8-2.5S10.5 6 10.5 5"/><path d="M14 10c0-1 .8-1.6.8-2.5S14 6 14 5"/></svg>
+              </div>
+              <div><strong>Small-Batch</strong><span>Slow-Cooked Daily</span></div>
+            </div>
+            <div class="metric-item">
+              <div class="metric-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="14" rx="2"/><path d="M8 7V5a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M12 11v6"/><path d="M9 14h6"/></svg>
+              </div>
+              <div><strong>Airtight Glass</strong><span>Food-Grade Seal</span></div>
+            </div>
+            <div class="metric-item">
+              <div class="metric-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 14a2 2 0 0 1-2 2H8l-4 4V6a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2v8z"/><path d="M9.5 10.5l2 2 4-4"/></svg>
+              </div>
+              <div><strong>Zero Auto Cart</strong><span>Pure Bespoke Care</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual-wrap">
+          <div class="hero-circle-card">
+            <div class="hero-circle-inner">
+              <img src="assets/images/sambal_original_studio.jpg" alt="Grand Reserve Sambal Kecombrang" />
+            </div>
+            <a href="product-detail.html?id=sambal-kecombrang-original" class="hero-floating-badge">
+              <div>
+                <strong>Grand Reserve Sambal</strong>
+                <span>Net Wt: 200g &bull; Handcrafted in Jakarta</span>
+              </div>
+              <div class="hero-floating-price">Rp 45,000</div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">ARTISANAL PANTRY</div>
+            <h2 class="section-title">Curated Artisanal Collection</h2>
+            <p class="section-sub">Select any gourmet item to inspect flavor &amp; aroma profiles or trigger instant custom WhatsApp booking with live quantity calculations.</p>
+          </div>
+          <div class="search-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input type="text" id="homeSearchInput" placeholder="Search gourmet sambal or snack..." />
+          </div>
+        </div>
+        <div class="product-grid" id="homeProductGrid"></div>
+      </div>
+    </section>
+
+    <section class="section craft-section">
+      <div class="container">
+        <div class="craft-grid">
+          <div class="craft-image-box">
+            <img src="assets/images/torch_ginger_craft.png" alt="Wild Torch Ginger Harvest" />
+            <div class="craft-caption">
+              <span>Authentic Botanical Sourcing</span>
+              <strong>Highland Volcanic Soil, West Java</strong>
+            </div>
+          </div>
+          <div>
+            <div class="section-kicker">CULINARY LINEAGE</div>
+            <h2 style="font-size:28px;margin-bottom:14px;">The Craft of Torch Ginger: Indonesian Culinary Excellence</h2>
+            <p style="font-size:14px;color:var(--text-secondary);margin-bottom:14px;">At PRIMA QOE, we elevate <strong>Bunga Kecombrang</strong> (Torch Ginger / <em>Etlingera elatior</em>)&mdash;an aromatic jewel that has adorned Archipelago feasts for centuries.</p>
+            <div class="craft-stats">
+              <div class="craft-stat"><strong>0%</strong><span>Artificial Additives</span></div>
+              <div class="craft-stat"><strong>4h</strong><span>Low-Heat Simmer</span></div>
+              <div class="craft-stat"><strong>100%</strong><span>Artisan Handcrafted</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="pillars-grid">
+          <div class="pillar-card">
+            <div class="pillar-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/></svg></div>
+            <h3>Culinary Authenticity</h3>
+            <p>Time-honored family recipes crafted without shortcuts or flavorless pastes.</p>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+            <h3>Hygienic Production</h3>
+            <p>Hot vacuum sealing in sanitized, food-grade glass containers for 3 months sealed freshness.</p>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+            <h3>Fresh On-Demand</h3>
+            <p>Fulfilled fresh from our weekly small-batch production via WhatsApp concierge.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="admin-strip">
+    <div class="container admin-strip-inner">
+      <span>PRIMA QOE Internal Production Management Suite</span>
+      <a href="admin-login.html" class="admin-strip-btn">Kitchen Staff &bull; Admin Sign-In Portal</a>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand-title">PRIMA QOE</div>
+          <p class="footer-text">Handcrafted authentic Sambal Kecombrang and premium heritage snacks made with honest ingredients, slow-cooked aromatics, and timeless Indonesian culinary mastery.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Direct Concierge</h4>
+          <p class="footer-text">Every jar is made fresh and curated through personalized direct messaging.</p>
+          <a href="https://wa.me/6281288997700" target="_blank" rel="noopener" class="footer-wa-box">
+            <strong>WhatsApp Direct Order</strong>
+            <span>Zero credit card fees. Direct chat with our culinary concierge.</span>
+          </a>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">&rarr; Home</a></li>
+            <li><a href="products.html">&rarr; Gourmet Catalog</a></li>
+            <li><a href="about.html">&rarr; Heritage &amp; Story</a></li>
+            <li><a href="contact.html">&rarr; Contact &amp; Ordering</a></li>
+            <li><a href="admin-login.html">Admin Workspace</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Kitchen &amp; Operations</h4>
+          <p class="footer-text"><strong>Operating Hours:</strong> Mon &ndash; Sat: 08:00 &ndash; 18:00 WIB</p>
+          <p class="footer-text"><strong>Direct Dispatch:</strong> Jakarta &amp; Nationwide Express</p>
+          <span class="footer-pill">No Automated Cart &bull; 100% Bespoke</span>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2025 PRIMA QOE Artisanal Gourmet. All rights reserved.</span>
+        <span>Google Material Design 3 Obsidian Edition</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const DEFAULT_PRODUCTS = [
+      { id: 'sambal-kecombrang-original', name: 'Sambal Kecombrang Original', category: 'Artisanal Sambal', homeCategory: 'ARTISANAL SAMBAL', badge: 'Signature Classic', packaging: '200g Glass Jar', price: 45000, rating: '4.9', statusLabel: 'Ready to Dispatch', description: 'Pure torch ginger blossom simmered with sun-ripened chilies, shallots, and coconut oil.', image: 'assets/images/sambal_original.png' },
+      { id: 'sambal-kecombrang-cumi-asin', name: 'Sambal Kecombrang Cumi Asin', category: 'Artisanal Sambal', homeCategory: 'ARTISANAL SAMBAL', badge: 'Bestseller', packaging: '200g Glass Jar', price: 55000, rating: '5.0', statusLabel: 'Fresh Catch Batch', description: 'Tender oceanic salted baby squid sautéed alongside sweet-tart kecombrang notes.', image: 'assets/images/sambal_cumi_asin.png' },
+      { id: 'sambal-kecombrang-teri-medan', name: 'Sambal Kecombrang Teri Medan', category: 'Artisanal Sambal', homeCategory: 'ARTISANAL SAMBAL', badge: 'Highland Scent', packaging: '200g Glass Jar', price: 50000, rating: '4.8', statusLabel: 'Crunchy Infusion', description: 'Crispy prime Teri Medan bathed in aromatic crushed honje blossoms.', image: 'assets/images/sambal_teri_medan.png' },
+      { id: 'kentang-mustofa-balado-caramel', name: 'Kentang Mustofa Balado Caramel', category: 'Crispy Savory Snacks', homeCategory: 'CRISPY SNACKS', badge: 'Heritage Crunch', packaging: '180g Pouch', price: 38000, rating: '4.9', statusLabel: 'Stay-Crisp Ziplock', description: 'Hand-cut needle potatoes caramelized in palm sugar syrup and kaffir lime leaves.', image: 'assets/images/kentang_mustofa.png' },
+      { id: 'crispy-garlic-tempeh-sticks', name: 'Crispy Garlic Tempeh Sticks', category: 'Crispy Savory Snacks', homeCategory: 'CRISPY SNACKS', badge: 'High-Protein', packaging: '150g Pouch', price: 35000, rating: '4.8', statusLabel: 'Naturally Vegan', description: 'Naturally fermented soy matchsticks twice-fried with toasted garlic and sea salt.', image: 'assets/images/tempeh_sticks.png' },
+      { id: 'signature-royal-gourmet-hamper', name: 'Signature Royal Gourmet Hamper', category: 'Signature Bundles', homeCategory: 'GOURMET BUNDLES', badge: 'Royal Edition', packaging: '4-Piece Hamper', price: 165000, rating: '5.0', statusLabel: 'Luxury Gift Box', description: 'Includes Sambal Original, Cumi Asin, Kentang Mustofa, and Crispy Garlic Tempeh.', image: 'assets/images/royal_hamper.png' },
+      { id: 'kacang-balado-pedas-artisanal', name: 'Kacang Balado Pedas Artisanal', category: 'Crispy Savory Snacks', homeCategory: 'CRISPY SNACKS', badge: 'Chef Snack', packaging: '200g Pouch', price: 32000, rating: '4.9', statusLabel: 'Fresh Roasted', description: 'Crunchy whole peanuts glazed in freshly pounded red chili and kaffir lime leaves.', image: 'assets/images/snack_spicy_peanuts.jpg' },
+      { id: 'keripik-keju-bawang-gourmet', name: 'Keripik Keju Bawang Gourmet', category: 'Crispy Savory Snacks', homeCategory: 'CRISPY SNACKS', badge: 'Savory Bake', packaging: '160g Pouch', price: 34000, rating: '4.8', statusLabel: 'Oven Crisped', description: 'Golden crisp savory squares infused with aged cheddar cheese and shallots.', image: 'assets/images/snack_cheese_crackers.jpg' },
+      { id: 'prima-qoe-coffee-ijen', name: 'PRIMA-Qoe Coffee & Kopi Uncang Ijen', category: 'Signature Bundles', homeCategory: 'GOURMET BUNDLES', badge: 'Ijen Reserve', packaging: '250g + Uncang Box', price: 65000, rating: '5.0', statusLabel: 'Single Origin', description: '100% Arabica & Robusta Ijen Bondowoso coffee beans paired with Kopi Uncang sachets.', image: 'assets/images/prima_qoe_coffee.jpg' }
+    ];
+
+    function getProducts() {
+      const saved = localStorage.getItem('primaQoeCatalogV2');
+      if (saved) {
+        try {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        } catch (e) {}
+      }
+      localStorage.setItem('primaQoeCatalogV2', JSON.stringify(DEFAULT_PRODUCTS));
+      return DEFAULT_PRODUCTS;
+    }
+
+    function renderHomeProducts(query = '') {
+      const grid = document.getElementById('homeProductGrid');
+      const products = getProducts().filter((p) => {
+        if (!query.trim()) return true;
+        const q = query.toLowerCase();
+        return p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q);
+      });
+      grid.innerHTML = products.map((p) => `
+        <article class="product-card">
+          <div class="card-media">
+            <img src="${p.image}" alt="${p.name}" />
+            <span class="card-badge-left ${p.badge === 'Bestseller' || p.badge === 'Royal Edition' || p.badge === 'Ijen Reserve' ? 'gold-solid' : ''}">${p.badge}</span>
+            <span class="card-badge-right">${p.packaging}</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta"><span>${p.homeCategory}</span><span>&#9733; ${p.rating}</span></div>
+            <h3 class="card-title">${p.name}</h3>
+            <p class="card-desc">${p.description}</p>
+            <div class="card-price-row">
+              <span class="card-price">Rp ${Number(p.price).toLocaleString('en-US')}</span>
+              <span class="card-stock">${p.statusLabel}</span>
+            </div>
+            <a href="product-detail.html?id=${encodeURIComponent(p.id)}" class="btn-card">View Details</a>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    document.getElementById('homeSearchInput').addEventListener('input', (e) => renderHomeProducts(e.target.value));
+    renderHomeProducts();
+  </script>
+</body>
+</html>

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Log Out of Admin Workspace? — PRIMA QOE</title>
+  <style>
+    :root {
+      --bg-void: #070708;
+      --bg-modal: #18181a;
+      --bg-box: #111113;
+      --gold: #e5c158;
+      --gold-bright: #f2d06b;
+      --gold-tint: rgba(229, 193, 88, 0.14);
+      --gold-border: rgba(229, 193, 88, 0.35);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --text-primary: #f5f4f0;
+      --text-secondary: #a8a49c;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Roboto', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg-void);
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; }
+
+    .modal-card {
+      width: 100%;
+      max-width: 560px;
+      background: var(--bg-modal);
+      border: 1px solid var(--gold-border);
+      border-radius: 22px;
+      padding: 32px;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.7);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .icon-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--bg-box);
+      border: 1px solid var(--border-subtle);
+      display: grid;
+      place-items: center;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+    .kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+    h1 { font-size: 26px; font-weight: 700; line-height: 1.2; }
+
+    .desc {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 22px;
+    }
+
+    .guidance-box {
+      background: var(--bg-box);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 26px;
+    }
+    .guidance-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+    .guidance-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+    .guidance-list li { display: flex; align-items: center; gap: 8px; }
+    .dot-gold { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); }
+    .dot-muted { width: 7px; height: 7px; border-radius: 50%; background: var(--text-secondary); }
+    .guidance-list strong { color: var(--text-primary); }
+    .text-gold { color: var(--gold); font-weight: 600; }
+
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .btn-cancel {
+      display: flex; align-items: center; justify-content: center; text-align: center;
+      padding: 14px 18px; border-radius: 14px;
+      background: #121213; border: 1px solid var(--border-subtle);
+      color: var(--text-primary); font-size: 13px; font-weight: 700;
+      transition: border-color 0.2s ease;
+    }
+    .btn-cancel:hover { border-color: var(--gold-border); color: var(--gold); }
+    .btn-confirm {
+      display: flex; align-items: center; justify-content: center; gap: 10px; text-align: center;
+      padding: 14px 18px; border-radius: 14px;
+      background: var(--gold); border: none;
+      color: #141414; font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .btn-confirm:hover { background: var(--gold-bright); }
+
+    @media (max-width: 520px) {
+      .actions { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="modal-card">
+    <div class="modal-head">
+      <div class="icon-box">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="14" height="14" rx="2"/><polygon points="9 9 14 12 9 15 9 9"/><path d="M19 8v8"/></svg>
+      </div>
+      <div>
+        <div class="kicker">Authentication Audit</div>
+        <h1>Log Out of Admin Workspace?</h1>
+      </div>
+    </div>
+
+    <p class="desc">
+      Are you sure you want to log out of your Prima_Qoe kitchen management sessions? Any unsaved SKU changes or incomplete dispatch tallies will be safely discarded.
+    </p>
+
+    <div class="guidance-box">
+      <div class="guidance-title">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+        Destination Guidance
+      </div>
+      <ul class="guidance-list">
+        <li><span class="dot-gold"></span> Clicking <strong>Confirm</strong> redirects to : <span class="text-gold">Admin Login Screen</span></li>
+        <li><span class="dot-muted"></span> Clicking <strong>Cancel</strong> returns to : <strong>Active Dashboard</strong></li>
+      </ul>
+    </div>
+
+    <div class="actions">
+      <a href="admin-dashboard.html" class="btn-cancel">Cancel / Remain in Dashboard</a>
+      <button type="button" class="btn-confirm" id="confirmLogoutBtn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        Log Out &amp; End Sessions
+      </button>
+    </div>
+  </main>
+
+  <script>
+    document.getElementById('confirmLogoutBtn').addEventListener('click', () => {
+      localStorage.removeItem('primaQoeAuth');
+      window.location.href = 'admin-login.html';
+    });
+  </script>
+</body>
+</html>

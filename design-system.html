@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design System Showcase — PRIMA QOE Black &amp; Gold MD3</title>
+  <style>
+    :root {
+      --bg-void: #0b0b0c;
+      --bg-surface: #18181a;
+      --bg-surface-2: #222225;
+      --gold: #e5c158;
+      --gold-bright: #f2d06b;
+      --gold-dim: #a88628;
+      --gold-tint: rgba(229, 193, 88, 0.14);
+      --gold-border: rgba(229, 193, 88, 0.25);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --text-primary: #f5f4f0;
+      --text-secondary: #a8a49c;
+      --red: #b91c1c;
+      --green: #16a34a;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --radius-pill: 999px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Roboto', 'Segoe UI', system-ui, sans-serif; background: var(--bg-void); color: var(--text-primary); line-height: 1.55; }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+    .topbar { position: sticky; top: 0; z-index: 40; background: rgba(14,14,15,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border-subtle); }
+    .topbar-inner { display: flex; align-items: center; justify-content: space-between; height: 72px; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--gold); }
+    .brand img { width: 38px; height: 38px; border-radius: 50%; border: 2px solid var(--gold); background: #fff; }
+    .nav-links { display: flex; gap: 16px; font-size: 13px; color: var(--text-secondary); }
+    .nav-links a:hover { color: var(--gold); }
+    .section { padding: 42px 0; border-bottom: 1px solid var(--border-subtle); }
+    .kicker { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+    h1 { font-size: 38px; line-height: 1.15; margin-bottom: 12px; }
+    h1 span { color: var(--gold); }
+    h2 { font-size: 26px; margin-bottom: 8px; }
+    .sub { font-size: 14px; color: var(--text-secondary); max-width: 680px; margin-bottom: 24px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+    .swatch-card { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); overflow: hidden; }
+    .swatch-color { height: 84px; padding: 12px; display: flex; align-items: flex-start; }
+    .swatch-tag { font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 6px; background: rgba(0,0,0,0.45); color: #fff; }
+    .swatch-meta { padding: 14px; font-size: 12px; }
+    .swatch-meta strong { display: block; font-size: 14px; margin-bottom: 4px; }
+    .swatch-meta span { color: var(--text-secondary); display: block; font-family: monospace; }
+    .type-table { width: 100%; border-collapse: collapse; background: var(--bg-surface); border-radius: var(--radius-md); overflow: hidden; }
+    .type-table th, .type-table td { padding: 14px 18px; border-bottom: 1px solid var(--border-subtle); text-align: left; font-size: 13px; }
+    .type-table th { color: var(--text-secondary); font-size: 11px; text-transform: uppercase; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+    .btn { padding: 11px 22px; border-radius: var(--radius-pill); font-size: 13px; font-weight: 700; border: none; cursor: pointer; }
+    .btn-filled { background: var(--gold); color: #141414; }
+    .btn-outlined { background: transparent; border: 1px solid var(--gold); color: var(--gold); }
+    .btn-tonal { background: var(--gold-tint); color: var(--gold); border: 1px solid var(--gold-border); }
+    .btn-danger { background: var(--red); color: #fff; }
+    @media (max-width: 820px) { .grid-4 { grid-template-columns: repeat(2, 1fr); } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="index.html" class="brand"><img src="assets/images/logo_prima_qoe.jpg" alt="PRIMA QOE" />PRIMA QOE &bull; MD3 Design System</a>
+      <nav class="nav-links">
+        <a href="index.html">Storefront Home</a>
+        <a href="products.html">Catalog</a>
+        <a href="admin-dashboard.html">Admin Workspace</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="section">
+      <div class="kicker">Brand Identity &amp; Design Language</div>
+      <h1>Premium Black &amp; Gold<br/><span>Modern Material Design 3</span></h1>
+      <p class="sub">Tokenized visual architecture for PRIMA QOE artisanal gastronomy: Obsidian dark surfaces paired with warm sovereign gold accents, high-contrast typography, and zero-friction concierge flows.</p>
+      <div class="btn-row">
+        <a href="index.html" class="btn btn-filled">Open Live Storefront</a>
+        <a href="admin-login.html" class="btn btn-outlined">Open Admin Suite</a>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="kicker">01 &bull; Foundations &amp; Tokens</div>
+      <h2>Color Palette &amp; MD3 Token Matrix</h2>
+      <div class="grid-4" style="margin-top:20px;">
+        <div class="swatch-card">
+          <div class="swatch-color" style="background:#0b0b0c;"><span class="swatch-tag">Void Black</span></div>
+          <div class="swatch-meta"><strong>Surface Background</strong><span>#0B0B0C</span></div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-color" style="background:#18181a;"><span class="swatch-tag">Surface Container</span></div>
+          <div class="swatch-meta"><strong>Card &amp; Panel Base</strong><span>#18181A</span></div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-color" style="background:#e5c158;"><span class="swatch-tag">Primary Gold</span></div>
+          <div class="swatch-meta"><strong>Signature Gold</strong><span>#E5C158</span></div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-color" style="background:#f5f4f0;"><span class="swatch-tag">On-Surface</span></div>
+          <div class="swatch-meta"><strong>Pure Ivory Text</strong><span>#F5F4F0</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="kicker">02 &bull; Typography</div>
+      <h2>Typography System (Roboto Scale)</h2>
+      <table class="type-table" style="margin-top:16px;">
+        <thead><tr><th>Token</th><th>Sample</th><th>Size / Weight</th><th>Usage</th></tr></thead>
+        <tbody>
+          <tr><td>Display Large</td><td style="font-size:28px;font-weight:700;">PRIMA</td><td>48px / Bold</td><td>Hero Display Headlines</td></tr>
+          <tr><td>Headline Medium</td><td style="font-size:22px;font-weight:700;">Artisanal Bakery &amp; Pantry</td><td>28px / Bold</td><td>Section Headers</td></tr>
+          <tr><td>Title Medium</td><td style="font-size:17px;font-weight:600;">Sambal Kecombrang Original</td><td>17px / SemiBold</td><td>Product Card Titles</td></tr>
+          <tr><td>Body Medium</td><td style="font-size:14px;color:var(--text-secondary);">Wild torch ginger petals slow-cooked in copper woks.</td><td>14px / Regular</td><td>Descriptions &amp; Notes</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section" style="border-bottom:none;">
+      <div class="kicker">03 &bull; Action Controls</div>
+      <h2>MD3 Action Buttons &amp; States</h2>
+      <div class="btn-row" style="margin-top:18px;">
+        <button type="button" class="btn btn-filled">Filled Primary</button>
+        <button type="button" class="btn btn-outlined">Outlined Gold</button>
+        <button type="button" class="btn btn-tonal">Tonal Container</button>
+        <button type="button" class="btn btn-danger">Destructive Action</button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

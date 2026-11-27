@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manage Products &amp; Culinary SKUs — PRIMA QOE Admin Suite</title>
+  <style>
+    :root {
+      --bg-void: #0b0b0c;
+      --bg-sidebar: #111113;
+      --bg-surface: #18181a;
+      --bg-surface-2: #212124;
+      --gold: #e5c158;
+      --gold-bright: #f2d06b;
+      --gold-tint: rgba(229, 193, 88, 0.14);
+      --gold-border: rgba(229, 193, 88, 0.28);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --text-primary: #f5f4f0;
+      --text-secondary: #a8a49c;
+      --text-muted: #76726a;
+      --radius-md: 16px;
+      --radius-lg: 20px;
+      --radius-pill: 999px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Roboto', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg-void); color: var(--text-primary); min-height: 100vh; display: flex;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font-family: inherit; }
+
+    /* Sidebar */
+    .sidebar {
+      width: 248px; flex-shrink: 0;
+      background: var(--bg-sidebar); border-right: 1px solid var(--border-subtle);
+      display: flex; flex-direction: column; justify-content: space-between;
+      padding: 20px 14px;
+    }
+    .sb-brand { display: flex; align-items: center; gap: 10px; padding: 4px 8px 22px; }
+    .sb-brand img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 2px solid var(--gold); background: #fff; }
+    .sb-brand strong { display: block; font-size: 14px; color: var(--gold); letter-spacing: 0.06em; }
+    .sb-brand span { display: block; font-size: 10px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; }
+    .sb-group-label { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; color: var(--text-muted); text-transform: uppercase; padding: 12px 10px 8px; }
+    .sb-nav { display: flex; flex-direction: column; gap: 4px; }
+    .sb-link {
+      display: flex; align-items: center; gap: 10px; padding: 10px 14px;
+      border-radius: 12px; font-size: 13px; font-weight: 500; color: var(--text-secondary);
+    }
+    .sb-link:hover { background: var(--bg-surface); color: var(--text-primary); }
+    .sb-link.active { background: var(--gold); color: #141414; font-weight: 700; }
+    .sb-link.danger { color: #f87171; }
+    .sb-server {
+      padding: 10px 12px; border-radius: 12px; background: var(--bg-surface);
+      border: 1px solid var(--border-subtle); font-size: 11px; color: var(--text-secondary);
+      display: flex; align-items: center; gap: 8px;
+    }
+    .dot-gold { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); }
+
+    /* Main */
+    .main-wrap { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+    .topbar {
+      height: 64px; padding: 0 28px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex; align-items: center; justify-content: space-between;
+      background: rgba(14, 14, 15, 0.9);
+    }
+    .console-label { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 700; }
+    .role-row { display: flex; align-items: center; gap: 10px; }
+    .role-pill { padding: 6px 14px; border-radius: var(--radius-pill); background: var(--bg-surface); border: 1px solid var(--border-subtle); font-size: 11px; color: var(--text-secondary); }
+    .role-row img { width: 32px; height: 32px; border-radius: 50%; border: 1.5px solid var(--gold); background: #fff; }
+
+    .content { padding: 24px 28px 40px; }
+    .crumb { font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 10px; }
+    .crumb strong { color: var(--gold); }
+
+    .page-head {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px;
+      margin-bottom: 22px;
+    }
+    .title-flex { display: flex; align-items: center; gap: 14px; }
+    .title-flex h1 { font-size: 30px; font-weight: 700; line-height: 1.15; }
+    .count-pill {
+      padding: 6px 14px; border-radius: var(--radius-pill);
+      background: var(--bg-surface); border: 1px solid var(--border-subtle);
+      font-size: 11px; font-weight: 600; color: var(--gold);
+    }
+    .head-sub { font-size: 13px; color: var(--text-secondary); max-width: 520px; margin-top: 6px; }
+    .head-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn-dark {
+      padding: 11px 18px; border-radius: 14px; background: var(--bg-surface);
+      border: 1px solid var(--border-subtle); font-size: 12px; font-weight: 600;
+    }
+    .btn-gold {
+      padding: 11px 20px; border-radius: var(--radius-pill); background: var(--gold);
+      color: #141414; font-size: 13px; font-weight: 700;
+    }
+    .btn-gold:hover { background: var(--gold-bright); }
+
+    /* KPIs */
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-bottom: 20px; }
+    .kpi-card {
+      background: var(--bg-surface); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md); padding: 16px 18px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .kpi-card small { display: block; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 4px; }
+    .kpi-card strong { display: block; font-size: 22px; color: var(--gold); margin-bottom: 3px; }
+    .kpi-card strong.white { color: var(--text-primary); }
+    .kpi-card span { font-size: 11px; color: var(--text-secondary); }
+    .kpi-box-icon {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: #121213; border: 1px solid var(--gold-border);
+      display: grid; place-items: center; color: var(--gold);
+    }
+
+    /* Filter Bar */
+    .filter-panel {
+      background: var(--bg-surface); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md); padding: 14px 16px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+      margin-bottom: 18px;
+    }
+    .cat-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .cat-pill {
+      padding: 7px 14px; border-radius: var(--radius-pill);
+      background: #121213; border: 1px solid var(--border-subtle);
+      color: var(--text-secondary); font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .cat-pill.active { background: var(--gold); color: #141414; border-color: var(--gold); }
+    .filter-right { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .filter-input, .filter-select {
+      background: #121213; border: 1px solid var(--border-subtle); border-radius: 10px;
+      padding: 8px 12px; font-size: 12px; color: var(--text-primary); outline: none;
+    }
+    .btn-export {
+      padding: 8px 12px; border-radius: 10px; background: #121213;
+      border: 1px solid var(--border-subtle); color: var(--text-primary); font-size: 12px; cursor: pointer;
+    }
+
+    /* Table */
+    .table-card {
+      background: var(--bg-surface); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg); overflow: hidden; margin-bottom: 18px;
+    }
+    .table-scroll { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 780px; }
+    th {
+      text-align: left; padding: 14px 16px;
+      font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--text-muted); border-bottom: 1px solid var(--border-subtle);
+    }
+    td { padding: 14px 16px; border-bottom: 1px solid var(--border-subtle); font-size: 13px; vertical-align: middle; }
+    .prod-cell { display: flex; align-items: center; gap: 12px; }
+    .prod-cell img { width: 46px; height: 46px; border-radius: 10px; object-fit: cover; border: 1px solid var(--border-subtle); }
+    .prod-cell strong { display: block; font-size: 13px; margin-bottom: 2px; }
+    .prod-cell span { font-size: 11px; color: var(--gold); }
+    .cat-tag {
+      display: inline-block; padding: 4px 10px; border-radius: 8px;
+      background: #121213; border: 1px solid var(--border-subtle); font-size: 11px; color: var(--text-secondary);
+    }
+    .stock-bar-wrap { width: 110px; }
+    .stock-top { display: flex; justify-content: space-between; font-size: 11px; margin-bottom: 4px; }
+    .stock-track { height: 5px; border-radius: 999px; background: #26262a; overflow: hidden; }
+    .stock-fill { height: 100%; background: var(--gold); border-radius: 999px; }
+    .status-pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px;
+      border-radius: var(--radius-pill); background: var(--gold-tint);
+      border: 1px solid var(--gold-border); font-size: 11px; color: var(--gold);
+    }
+    .actions-row { display: flex; gap: 6px; }
+    .icon-btn {
+      width: 30px; height: 30px; border-radius: 8px;
+      background: #121213; border: 1px solid var(--border-subtle);
+      color: var(--text-secondary); display: grid; place-items: center; cursor: pointer; font-size: 12px;
+    }
+    .icon-btn:hover { border-color: var(--gold); color: var(--gold); }
+    .table-foot {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      padding: 14px 18px; font-size: 11px; color: var(--text-muted);
+    }
+    .pager { display: flex; align-items: center; gap: 8px; }
+    .pager span { color: var(--gold); font-weight: 600; }
+    .pager-btn { padding: 5px 12px; border-radius: 8px; background: #121213; border: 1px solid var(--border-subtle); color: var(--text-secondary); }
+
+    /* Sync Banner */
+    .sync-banner {
+      background: var(--bg-surface); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md); padding: 14px 18px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    .sync-left { display: flex; align-items: center; gap: 12px; font-size: 12px; }
+    .sync-left strong { display: block; }
+    .sync-left span { color: var(--text-secondary); }
+    .latency { font-size: 11px; font-weight: 700; color: var(--gold); }
+
+    @media (max-width: 1024px) {
+      body { flex-direction: column; }
+      .sidebar { width: 100%; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 600px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <aside class="sidebar">
+    <div>
+      <div class="sb-brand">
+        <img src="assets/images/logo_prima_qoe.jpg" alt="PRIMA QOE" />
+        <div>
+          <strong>PRIMA QOE</strong>
+          <span>Admin Suite</span>
+        </div>
+      </div>
+
+      <div class="sb-group-label">Operations</div>
+      <nav class="sb-nav">
+        <a href="admin-dashboard.html" class="sb-link">Executive Desk</a>
+        <a href="admin-catalog.html" class="sb-link active">Catalog Control</a>
+        <a href="admin-create-sku.html" class="sb-link">Item Form</a>
+        <a href="admin-dashboard.html#conciergeLogs" class="sb-link">Orders Audit</a>
+      </nav>
+
+      <div class="sb-group-label">Direct Navigation</div>
+      <nav class="sb-nav">
+        <a href="index.html" class="sb-link">Live Storefront</a>
+        <a href="admin-logout.html" class="sb-link danger">Sign Out</a>
+      </nav>
+    </div>
+
+    <div class="sb-server"><span class="dot-gold"></span> Concierge Server Online</div>
+  </aside>
+
+  <div class="main-wrap">
+    <header class="topbar">
+      <div class="console-label">Secure Admin Console</div>
+      <div class="role-row">
+        <div class="role-pill">Role: Master Chef &amp; Operations</div>
+        <img src="assets/images/logo_prima_qoe.jpg" alt="Profile" />
+      </div>
+    </header>
+
+    <main class="content">
+      <div class="crumb">ADMIN WORKSPACE &rsaquo; CATALOG MANAGEMENT &rsaquo; <strong>CULINARY INVENTORY</strong></div>
+
+      <div class="page-head">
+        <div>
+          <div class="title-flex">
+            <h1>Manage Products &amp; Culinary SKUs</h1>
+            <span class="count-pill" id="activeSkuPill">6 Active Formulations</span>
+          </div>
+          <p class="head-sub">Supervise handcrafted artisanal batches, inspect lead velocity from WhatsApp concierge, and update recipe specs directly to the storefront.</p>
+        </div>
+        <div class="head-actions">
+          <a href="admin-dashboard.html" class="btn-dark">Dashboard Overview</a>
+          <a href="admin-create-sku.html" class="btn-gold">+ Add New Product SKU</a>
+        </div>
+      </div>
+
+      <section class="kpi-grid">
+        <div class="kpi-card">
+          <div>
+            <small>Live Inventory</small>
+            <strong id="kpiUnits">275 Units</strong>
+            <span>Across key culinary ranges</span>
+          </div>
+          <div class="kpi-box-icon">&#9635;</div>
+        </div>
+        <div class="kpi-card">
+          <div>
+            <small>Low Stock Batches</small>
+            <strong id="kpiAlerts">2 SKUs Alert</strong>
+            <span>Cumi Asin &amp; Royal Hampers</span>
+          </div>
+          <div class="kpi-box-icon">&#9888;</div>
+        </div>
+        <div class="kpi-card">
+          <div>
+            <small>Direct WhatsApp Orders</small>
+            <strong class="white">142 Leads</strong>
+            <span>+18% this harvest week</span>
+          </div>
+          <div class="kpi-box-icon">&#9993;</div>
+        </div>
+        <div class="kpi-card">
+          <div>
+            <small>Avg. Batch Freshness</small>
+            <strong class="white">5.4 Days</strong>
+            <span>Daily kitchen turnover</span>
+          </div>
+          <div class="kpi-box-icon">&#9788;</div>
+        </div>
+      </section>
+
+      <section class="filter-panel">
+        <div class="cat-pills" id="adminFilterPills"></div>
+        <div class="filter-right">
+          <input type="text" class="filter-input" id="skuSearch" placeholder="Search SKU name, code, recipe..." />
+          <select class="filter-select" id="statusFilter">
+            <option value="all">Status: All Inventory</option>
+            <option value="low">Low Stock Alert (&le; 35)</option>
+          </select>
+          <button type="button" class="btn-export" id="exportCsvBtn">Export CSV</button>
+        </div>
+      </section>
+
+      <section class="table-card">
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Product / Visual</th>
+                <th>Category</th>
+                <th>Unit Price</th>
+                <th>Kitchen Batch Stock</th>
+                <th>WhatsApp Demand</th>
+                <th>Status</th>
+                <th>Quick Actions</th>
+              </tr>
+            </thead>
+            <tbody id="catalogTableBody"></tbody>
+          </table>
+        </div>
+        <div class="table-foot">
+          <span id="tableCountNote">Showing 6 of 6 Master Culinary Formulations</span>
+          <div class="pager">
+            <span class="pager-btn">Previous</span>
+            <span>Page 1 of 1</span>
+            <span class="pager-btn">Next</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="sync-banner">
+        <div class="sync-left">
+          <div class="kpi-box-icon">&#8635;</div>
+          <div>
+            <strong>Automated Omnichannel Synchronization</strong>
+            <span>Changes saved here reflect instantly on the Live WhatsApp Concierge catalog and Customer Storefront.</span>
+          </div>
+        </div>
+        <span class="latency">&bull; LATENCY: 12ms TO EDGE</span>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const DEFAULT_PRODUCTS = [
+      { id: 'sambal-kecombrang-original', sku: 'SKU-KC-01', name: 'Sambal Kecombrang Original', category: 'Artisanal Sambal', packaging: 'Jar 200g', price: 45000, stock: 48, stockCap: 60, leads: 64, status: 'Active / In Stock', image: 'assets/images/sambal_original.png' },
+      { id: 'sambal-kecombrang-cumi-asin', sku: 'SKU-KC-02', name: 'Sambal Kecombrang Cumi Asin', category: 'Artisanal Sambal', packaging: 'Jar 200g', price: 55000, stock: 32, stockCap: 90, leads: 41, status: 'Active / Low Batch', image: 'assets/images/sambal_cumi_asin.png' },
+      { id: 'sambal-kecombrang-teri-medan', sku: 'SKU-KC-03', name: 'Sambal Kecombrang Teri Medan', category: 'Artisanal Sambal', packaging: 'Jar 200g', price: 50000, stock: 44, stockCap: 60, leads: 29, status: 'Active / In Stock', image: 'assets/images/sambal_teri_medan.png' },
+      { id: 'kentang-mustofa-balado-caramel', sku: 'SKU-SN-01', name: 'Kentang Mustofa Balado Caramel', category: 'Crispy Savory Snacks', packaging: 'Pouch 180g', price: 38000, stock: 85, stockCap: 92, leads: 22, status: 'Active / Plentiful', image: 'assets/images/kentang_mustofa.png' },
+      { id: 'crispy-garlic-tempeh-sticks', sku: 'SKU-SN-02', name: 'Crispy Garlic Tempeh Sticks', category: 'Crispy Savory Snacks', packaging: 'Pouch 150g', price: 35000, stock: 54, stockCap: 70, leads: 18, status: 'Active / In Stock', image: 'assets/images/tempeh_sticks.png' },
+      { id: 'signature-royal-gourmet-hamper', sku: 'SKU-HM-01', name: 'Signature Royal Gourmet Hamper', category: 'Signature Bundles', packaging: 'Custom Hardbox', price: 165000, stock: 12, stockCap: 60, leads: 15, status: 'Limited Batch', image: 'assets/images/royal_hamper.png' }
+    ];
+
+    let activeCat = 'All';
+
+    function getProducts() {
+      const saved = localStorage.getItem('primaQoeCatalog');
+      if (saved) {
+        try {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        } catch (e) {}
+      }
+      return DEFAULT_PRODUCTS;
+    }
+
+    function renderAdminCatalog() {
+      const all = getProducts();
+      const totalUnits = all.reduce((s, p) => s + Number(p.stock || 0), 0);
+      const lowCount = all.filter((p) => Number(p.stock || 0) <= 35).length;
+
+      document.getElementById('activeSkuPill').textContent = `${all.length} Active Formulations`;
+      document.getElementById('kpiUnits').textContent = `${totalUnits} Units`;
+      document.getElementById('kpiAlerts').textContent = `${lowCount} SKUs Alert`;
+
+      const pills = [
+        { key: 'All', label: `All SKUs (${all.length})` },
+        { key: 'Artisanal Sambal', label: `Artisanal Sambal (${all.filter(p => p.category === 'Artisanal Sambal').length})` },
+        { key: 'Crispy Savory Snacks', label: `Crispy Snacks (${all.filter(p => p.category === 'Crispy Savory Snacks').length})` },
+        { key: 'Signature Bundles', label: `Gift Bundles (${all.filter(p => p.category === 'Signature Bundles').length})` }
+      ];
+      const pillWrap = document.getElementById('adminFilterPills');
+      pillWrap.innerHTML = pills.map(pl => `<button type="button" class="cat-pill ${activeCat === pl.key ? 'active' : ''}" data-cat="${pl.key}">${pl.label}</button>`).join('');
+      pillWrap.querySelectorAll('.cat-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeCat = btn.getAttribute('data-cat');
+          renderAdminCatalog();
+        });
+      });
+
+      const q = document.getElementById('skuSearch').value.trim().toLowerCase();
+      const st = document.getElementById('statusFilter').value;
+      const filtered = all.filter(p => {
+        const matchCat = activeCat === 'All' || p.category === activeCat;
+        const matchQ = !q || p.name.toLowerCase().includes(q) || (p.sku || '').toLowerCase().includes(q);
+        const matchSt = st === 'all' || Number(p.stock || 0) <= 35;
+        return matchCat && matchQ && matchSt;
+      });
+
+      document.getElementById('tableCountNote').textContent = `Showing ${filtered.length} of ${all.length} Master Culinary Formulations`;
+
+      const tbody = document.getElementById('catalogTableBody');
+      tbody.innerHTML = filtered.map((p, idx) => {
+        const stock = Number(p.stock || 25);
+        const cap = Number(p.stockCap || 60);
+        const pct = Math.min(100, Math.round((stock / cap) * 100));
+        const leads = p.leads || (20 + idx * 7);
+        const statusText = p.status || (stock <= 35 ? 'Active / Low Batch' : 'Active / In Stock');
+        return `
+          <tr>
+            <td>
+              <div class="prod-cell">
+                <img src="${p.image}" alt="${p.name}" />
+                <div>
+                  <strong>${p.name}</strong>
+                  <span>${p.sku || 'SKU-PQ'} &bull; ${p.packaging}</span>
+                </div>
+              </div>
+            </td>
+            <td><span class="cat-tag">${p.category}</span></td>
+            <td>Rp ${Number(p.price).toLocaleString('en-US')}</td>
+            <td>
+              <div class="stock-bar-wrap">
+                <div class="stock-top"><span>${stock} Units</span><span style="color:var(--text-muted);">${pct}% cap</span></div>
+                <div class="stock-track"><div class="stock-fill" style="width:${pct}%"></div></div>
+              </div>
+            </td>
+            <td style="color:var(--gold);font-weight:600;">${leads} Leads</td>
+            <td><span class="status-pill">&bull; ${statusText}</span></td>
+            <td>
+              <div class="actions-row">
+                <a href="admin-create-sku.html?edit=${encodeURIComponent(p.id)}" class="icon-btn" title="Edit SKU">&#9998;</a>
+                <a href="product-detail.html?id=${encodeURIComponent(p.id)}" class="icon-btn" title="View on Storefront">&#8599;</a>
+                <button type="button" class="icon-btn" title="Delete SKU" onclick="deleteSku('${p.id}')">&#128465;</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function deleteSku(id) {
+      const list = getProducts().filter(p => p.id !== id);
+      localStorage.setItem('primaQoeCatalog', JSON.stringify(list));
+      renderAdminCatalog();
+    }
+
+    document.getElementById('exportCsvBtn').addEventListener('click', () => {
+      const rows = [['SKU', 'Name', 'Category', 'Price', 'Stock']];
+      getProducts().forEach(p => rows.push([p.sku || '', `"${p.name}"`, `"${p.category}"`, p.price, p.stock || 0]));
+      const blob = new Blob([rows.map(r => r.join(',')).join('\n')], { type: 'text/csv' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'prima-qoe-skus.csv';
+      a.click();
+    });
+
+    document.getElementById('skuSearch').addEventListener('input', renderAdminCatalog);
+    document.getElementById('statusFilter').addEventListener('change', renderAdminCatalog);
+    renderAdminCatalog();
+  </script>
+</body>
+</html>

@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create New Culinary SKU — PRIMA QOE Admin Suite</title>
+  <style>
+    :root {
+      --bg-void: #0b0b0c;
+      --bg-sidebar: #111113;
+      --bg-surface: #18181a;
+      --bg-input: #111112;
+      --gold: #e5c158;
+      --gold-bright: #f2d06b;
+      --gold-tint: rgba(229, 193, 88, 0.14);
+      --gold-border: rgba(229, 193, 88, 0.28);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --text-primary: #f5f4f0;
+      --text-secondary: #a8a49c;
+      --text-muted: #76726a;
+      --radius-md: 16px;
+      --radius-lg: 20px;
+      --radius-pill: 999px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Roboto', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg-void); color: var(--text-primary); min-height: 100vh; display: flex;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; }
+
+    /* Sidebar */
+    .sidebar {
+      width: 248px; flex-shrink: 0;
+      background: var(--bg-sidebar); border-right: 1px solid var(--border-subtle);
+      display: flex; flex-direction: column; justify-content: space-between;
+      padding: 20px 14px;
+    }
+    .sb-brand { display: flex; align-items: center; gap: 10px; padding: 4px 8px 22px; }
+    .sb-brand img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 2px solid var(--gold); background: #fff; }
+    .sb-brand strong { display: block; font-size: 14px; color: var(--gold); letter-spacing: 0.06em; }
+    .sb-brand span { display: block; font-size: 10px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; }
+    .sb-group-label { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; color: var(--text-muted); text-transform: uppercase; padding: 12px 10px 8px; }
+    .sb-nav { display: flex; flex-direction: column; gap: 4px; }
+    .sb-link { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 12px; font-size: 13px; color: var(--text-secondary); }
+    .sb-link:hover { background: var(--bg-surface); color: var(--text-primary); }
+    .sb-link.active { background: var(--gold); color: #141414; font-weight: 700; }
+    .sb-link.danger { color: #f87171; }
+    .sb-server { padding: 10px 12px; border-radius: 12px; background: var(--bg-surface); border: 1px solid var(--border-subtle); font-size: 11px; color: var(--text-secondary); display: flex; align-items: center; gap: 8px; }
+    .dot-gold { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); }
+
+    /* Main */
+    .main-wrap { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+    .topbar { height: 64px; padding: 0 28px; border-bottom: 1px solid var(--border-subtle); display: flex; align-items: center; justify-content: space-between; background: rgba(14, 14, 15, 0.9); }
+    .role-row { display: flex; align-items: center; gap: 10px; }
+    .role-pill { padding: 6px 14px; border-radius: var(--radius-pill); background: var(--bg-surface); border: 1px solid var(--border-subtle); font-size: 11px; color: var(--text-secondary); }
+    .role-row img { width: 32px; height: 32px; border-radius: 50%; border: 1.5px solid var(--gold); background: #fff; }
+
+    .content { padding: 24px 28px 110px; }
+    .crumb { font-size: 11px; color: var(--text-muted); margin-bottom: 8px; }
+    .crumb strong { color: var(--gold); }
+
+    .page-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 22px; }
+    .page-head h1 { font-size: 28px; font-weight: 700; margin-bottom: 4px; }
+    .page-head p { font-size: 13px; color: var(--text-secondary); max-width: 560px; }
+    .head-actions { display: flex; gap: 10px; }
+    .btn-dark { padding: 10px 18px; border-radius: 12px; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-primary); font-size: 12px; font-weight: 600; cursor: pointer; }
+    .btn-gold { padding: 10px 20px; border-radius: 12px; background: var(--gold); color: #141414; font-size: 13px; font-weight: 700; border: none; cursor: pointer; }
+    .btn-gold:hover { background: var(--gold-bright); }
+
+    .form-layout { display: grid; grid-template-columns: 1.4fr 0.85fr; gap: 20px; align-items: start; }
+    .panel { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 20px; }
+    .panel + .panel { margin-top: 18px; }
+    .panel-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .panel-head h2 { font-size: 16px; }
+    .auto-pill { font-size: 11px; padding: 4px 10px; border-radius: 999px; background: var(--bg-input); border: 1px solid var(--gold-border); color: var(--gold); }
+
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 6px; }
+    .field label span { color: var(--gold); }
+    .field input, .field select, .field textarea {
+      width: 100%; padding: 11px 14px; border-radius: 10px;
+      background: var(--bg-input); border: 1px solid var(--border-subtle);
+      color: var(--text-primary); font-size: 13px; outline: none;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--gold-border); }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+    /* Media Panel */
+    .hero-preview {
+      position: relative; border-radius: 14px; overflow: hidden;
+      background: #111; border: 1px solid var(--border-subtle); height: 220px; margin-bottom: 12px;
+    }
+    .hero-preview img { width: 100%; height: 100%; object-fit: cover; }
+    .hero-overlay-tag {
+      position: absolute; bottom: 10px; left: 10px; right: 10px;
+      background: rgba(14,14,15,0.88); border: 1px solid var(--gold-border);
+      border-radius: 10px; padding: 8px 12px; font-size: 11px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .media-note { font-size: 11px; color: var(--text-muted); margin-bottom: 12px; }
+    .preset-label { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 8px; }
+    .preset-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .preset-btn {
+      border-radius: 10px; overflow: hidden; border: 2px solid transparent;
+      padding: 0; background: #111; height: 54px; cursor: pointer;
+    }
+    .preset-btn.active { border-color: var(--gold); }
+    .preset-btn img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* Heat Selector */
+    .heat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 16px; }
+    .heat-btn {
+      padding: 10px 6px; border-radius: 10px; background: var(--bg-input);
+      border: 1px solid var(--border-subtle); color: var(--text-secondary);
+      font-size: 12px; font-weight: 600; cursor: pointer; text-align: center;
+    }
+    .heat-btn.active { background: var(--gold-tint); border-color: var(--gold); color: var(--gold); }
+
+    .toggle-card {
+      background: var(--bg-input); border: 1px solid var(--border-subtle);
+      border-radius: 14px; padding: 14px; display: flex; align-items: flex-start; gap: 12px; margin-bottom: 14px;
+    }
+    .toggle-card input { accent-color: var(--gold); width: 18px; height: 18px; margin-top: 2px; }
+    .badge-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag-chip {
+      padding: 5px 12px; border-radius: 999px; font-size: 11px;
+      background: var(--gold-tint); border: 1px solid var(--gold-border); color: var(--gold);
+    }
+
+    /* Sticky Bottom Action Bar */
+    .sticky-bar {
+      position: fixed; bottom: 16px; left: 276px; right: 28px;
+      background: rgba(24, 24, 26, 0.96); backdrop-filter: blur(12px);
+      border: 1px solid var(--gold-border); border-radius: 16px;
+      padding: 12px 18px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+    }
+    .sticky-left { font-size: 12px; color: var(--text-secondary); display: flex; align-items: center; gap: 8px; }
+    .sticky-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    @media (max-width: 1024px) {
+      body { flex-direction: column; }
+      .sidebar { width: 100%; }
+      .form-layout { grid-template-columns: 1fr; }
+      .sticky-bar { left: 16px; right: 16px; }
+    }
+    @media (max-width: 600px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <aside class="sidebar">
+    <div>
+      <div class="sb-brand">
+        <img src="assets/images/logo_prima_qoe.jpg" alt="PRIMA QOE" />
+        <div>
+          <strong>PRIMA QOE</strong>
+          <span>Admin Suite</span>
+        </div>
+      </div>
+
+      <div class="sb-group-label">Operations</div>
+      <nav class="sb-nav">
+        <a href="admin-dashboard.html" class="sb-link">Executive Desk</a>
+        <a href="admin-catalog.html" class="sb-link">Catalog Control</a>
+        <a href="admin-create-sku.html" class="sb-link active">Item Form</a>
+        <a href="admin-dashboard.html#conciergeLogs" class="sb-link">Orders Audit</a>
+      </nav>
+
+      <div class="sb-group-label">Direct Navigation</div>
+      <nav class="sb-nav">
+        <a href="index.html" class="sb-link">Live Storefront</a>
+        <a href="admin-logout.html" class="sb-link danger">Sign Out</a>
+      </nav>
+    </div>
+
+    <div class="sb-server"><span class="dot-gold"></span> Concierge Server Online</div>
+  </aside>
+
+  <div class="main-wrap">
+    <header class="topbar">
+      <div style="font-size:11px;letter-spacing:0.08em;text-transform:uppercase;font-weight:700;">Secure Admin Console</div>
+      <div class="role-row">
+        <div class="role-pill">Role: Master Chef &amp; Operations</div>
+        <img src="assets/images/logo_prima_qoe.jpg" alt="Profile" />
+      </div>
+    </header>
+
+    <main class="content">
+      <div class="crumb">Admin Suite &rsaquo; Catalog Management &rsaquo; <strong id="crumbAction">Add New Product SKU</strong></div>
+
+      <div class="page-head">
+        <div>
+          <h1 id="pageTitle">Create New Culinary SKU</h1>
+          <p>Define handcrafted recipe specifications, packaging dimensions, batch stock limits, and storefront visibility for PRIMA QOE artisanal specialties.</p>
+        </div>
+        <div class="head-actions">
+          <a href="admin-catalog.html" class="btn-dark">&times; Discard Draft</a>
+          <button type="button" class="btn-gold" id="topPublishBtn">&#8679; Publish to Storefront</button>
+        </div>
+      </div>
+
+      <form id="skuForm" class="form-layout">
+        <div>
+          <div class="panel">
+            <div class="panel-head">
+              <h2>Recipe &amp; Formulation Details</h2>
+              <span class="auto-pill" id="autoCodePill">&bull; AUTO-CODE: SKU-KC-04</span>
+            </div>
+
+            <div class="field">
+              <label>Culinary Title &amp; SKU Name <span>*</span></label>
+              <input type="text" id="skuName" value="Sambal Kecombrang Teri Medan" required />
+            </div>
+
+            <div class="grid-2">
+              <div class="field">
+                <label>SKU Reference</label>
+                <input type="text" id="skuCode" value="SKU-KC-04" />
+              </div>
+              <div class="field">
+                <label>Sensory Storefront Subtitle</label>
+                <input type="text" id="skuSubtitle" value="Crispy golden anchovies slow-infused with wild torch ginger" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label>Detailed Culinary Notes &amp; Tasting Profile</label>
+              <textarea id="skuDesc" rows="5">Handcrafted using premium sun-dried North Sumatran Teri Medan crisped to perfection, paired with wild harvested Kecombrang (torch ginger inflorescence) blossoms for an unmatched citrus-floral tang. Simmered over 4 hours with cold-pressed shallot reduction and farm-fresh bird's eye chillies.</textarea>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><h2>Pricing, Packaging &amp; Batch Stock</h2></div>
+            <div class="grid-2">
+              <div class="field">
+                <label>Concierge Unit Price (IDR) <span>*</span></label>
+                <input type="number" id="skuPrice" value="50000" required />
+              </div>
+              <div class="field">
+                <label>Net Weight &amp; Packaging Format</label>
+                <select id="skuPackaging">
+                  <option value="200g Glass Jar">200g Airtight Hexagonal Glass Jar</option>
+                  <option value="180g Pouch">180g Stay-Crisp Ziplock Pouch</option>
+                  <option value="150g Pouch">150g Gourmet Pouch</option>
+                  <option value="250g Coffee Pouch">250g Specialty Coffee / Kopi Uncang</option>
+                  <option value="4-Piece Curated Set">4-Piece Royal Gift Box</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Kitchen Batch Initial Stock <span>*</span></label>
+                <input type="number" id="skuStock" value="48" required />
+              </div>
+              <div class="field">
+                <label>Low Stock Warning Threshold</label>
+                <input type="number" id="skuThreshold" value="10" />
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h2>Storage &amp; Preservation Standards</h2>
+              <span style="font-size:11px;color:var(--text-muted);">Printed on gold foil back labels</span>
+            </div>
+            <div class="grid-2">
+              <div class="field">
+                <label>Ambient Shelf Life (Sealed)</label>
+                <input type="text" value="3 months ambient dark room storage" />
+              </div>
+              <div class="field">
+                <label>Chilled Care (Post-Opening)</label>
+                <input type="text" value="3-4 weeks chilled, use clean dry spoon" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="panel">
+            <div class="panel-head">
+              <h2>Product Media</h2>
+              <span style="font-size:11px;color:var(--gold);">Primary + Secondary</span>
+            </div>
+
+            <div class="hero-preview">
+              <img id="mediaPreviewImg" src="assets/images/sambal_original_studio.jpg" alt="Active Hero" />
+              <div class="hero-overlay-tag">
+                <span style="color:var(--gold);font-weight:700;">ACTIVE HERO IMAGE</span>
+                <span id="mediaFileLabel">sambal-original-studio.jpg</span>
+              </div>
+            </div>
+
+            <p class="media-note">Recommended 1:1 or 4:3 ratio with dark backdrop (#131313). Select from atelier photography library below:</p>
+
+            <div class="preset-label">Atelier Photo Library (Click to Assign)</div>
+            <div class="preset-grid" id="mediaPresets">
+              <button type="button" class="preset-btn active" data-src="assets/images/sambal_original_studio.jpg"><img src="assets/images/sambal_original_studio.jpg" alt="Sambal Studio" /></button>
+              <button type="button" class="preset-btn" data-src="assets/images/sambal_teri_medan.png"><img src="assets/images/sambal_teri_medan.png" alt="Teri Medan" /></button>
+              <button type="button" class="preset-btn" data-src="assets/images/prima_qoe_coffee.jpg"><img src="assets/images/prima_qoe_coffee.jpg" alt="Prima Qoe Coffee" /></button>
+              <button type="button" class="preset-btn" data-src="assets/images/snack_spicy_peanuts.jpg"><img src="assets/images/snack_spicy_peanuts.jpg" alt="Spicy Peanuts" /></button>
+              <button type="button" class="preset-btn" data-src="assets/images/snack_cheese_crackers.jpg"><img src="assets/images/snack_cheese_crackers.jpg" alt="Cheese Crackers" /></button>
+              <button type="button" class="preset-btn" data-src="assets/images/sambal_cumi_asin.png"><img src="assets/images/sambal_cumi_asin.png" alt="Cumi Asin" /></button>
+              <button type="button" class="preset-btn" data-src="assets/images/kentang_mustofa.png"><img src="assets/images/kentang_mustofa.png" alt="Kentang Mustofa" /></button>
+              <button type="button" class="preset-btn" data-src="assets/images/royal_hamper.png"><img src="assets/images/royal_hamper.png" alt="Royal Hamper" /></button>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><h2>Channel &amp; Categorization</h2></div>
+            <div class="field">
+              <label>Culinary Category <span>*</span></label>
+              <select id="skuCategory">
+                <option value="Artisanal Sambal">Artisanal Sambal &amp; Condiments</option>
+                <option value="Crispy Savory Snacks">Crispy Savory Snacks</option>
+                <option value="Signature Bundles">Signature Bundles &amp; Hampers</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label>Sensory Heat Rating</label>
+              <div class="heat-grid" id="heatGrid">
+                <button type="button" class="heat-btn" data-heat="Level 1 • Mild">Mild</button>
+                <button type="button" class="heat-btn" data-heat="Level 2 • Medium">Medium</button>
+                <button type="button" class="heat-btn active" data-heat="Level 3 • Fiery Balanced">Spicy</button>
+                <button type="button" class="heat-btn" data-heat="Level 5 • Extra Hot">Extra Hot</button>
+              </div>
+            </div>
+
+            <label class="toggle-card">
+              <input type="checkbox" id="activeToggle" checked />
+              <div>
+                <strong style="display:block;font-size:13px;margin-bottom:2px;">Active on Public Storefront</strong>
+                <span style="font-size:11px;color:var(--text-secondary);">Instantly syncs this recipe formulation to the live client digital menu and WhatsApp Concierge formulator.</span>
+              </div>
+            </label>
+
+            <div class="preset-label">Badge Tagging</div>
+            <div class="badge-tags">
+              <span class="tag-chip">&bull; Signature Recipe</span>
+              <span class="tag-chip">&check; Fresh Batch</span>
+            </div>
+          </div>
+        </div>
+      </form>
+    </main>
+
+    <div class="sticky-bar">
+      <div class="sticky-left"><span class="dot-gold"></span> Formulation Autosaved to Master Chef Session cache</div>
+      <div class="sticky-actions">
+        <button type="button" class="btn-dark" id="saveDraftBtn">Save as Draft</button>
+        <a href="admin-catalog.html" class="btn-dark">Cancel &amp; Return</a>
+        <button type="button" class="btn-gold" id="bottomPublishBtn">Save &amp; Publish Product SKU &rarr;</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let selectedImage = 'assets/images/sambal_original_studio.jpg';
+    let selectedHeat = 'Level 3 • Fiery Balanced';
+    const editId = new URLSearchParams(window.location.search).get('edit');
+
+    function getProducts() {
+      try {
+        const list = JSON.parse(localStorage.getItem('primaQoeCatalog') || '[]');
+        return Array.isArray(list) ? list : [];
+      } catch (e) { return []; }
+    }
+
+    // Bind media library buttons
+    document.querySelectorAll('#mediaPresets .preset-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectedImage = btn.getAttribute('data-src');
+        document.getElementById('mediaPreviewImg').src = selectedImage;
+        document.getElementById('mediaFileLabel').textContent = selectedImage.split('/').pop();
+        document.querySelectorAll('#mediaPresets .preset-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+
+    // Bind heat buttons
+    document.querySelectorAll('#heatGrid .heat-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectedHeat = btn.getAttribute('data-heat');
+        document.querySelectorAll('#heatGrid .heat-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+
+    // Load if editing existing product
+    if (editId) {
+      const existing = getProducts().find(p => p.id === editId);
+      if (existing) {
+        document.getElementById('pageTitle').textContent = `Edit SKU: ${existing.name}`;
+        document.getElementById('crumbAction').textContent = existing.name;
+        document.getElementById('skuName').value = existing.name;
+        document.getElementById('skuCode').value = existing.sku || 'SKU-PQ';
+        document.getElementById('autoCodePill').textContent = `• AUTO-CODE: ${existing.sku || 'SKU-PQ'}`;
+        document.getElementById('skuSubtitle').value = existing.subtitle || '';
+        document.getElementById('skuDesc').value = existing.description || '';
+        document.getElementById('skuPrice').value = existing.price || 45000;
+        document.getElementById('skuStock').value = existing.stock || 30;
+        document.getElementById('skuCategory').value = existing.category || 'Artisanal Sambal';
+        selectedImage = existing.image || selectedImage;
+        document.getElementById('mediaPreviewImg').src = selectedImage;
+        document.getElementById('mediaFileLabel').textContent = selectedImage.split('/').pop();
+      }
+    }
+
+    function publishSku() {
+      const name = document.getElementById('skuName').value.trim();
+      if (!name) return alert('Please enter a Culinary Title & SKU Name.');
+      const slug = editId || name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+      const products = getProducts();
+
+      const item = {
+        id: slug,
+        sku: document.getElementById('skuCode').value.trim() || 'SKU-NEW',
+        name,
+        subtitle: document.getElementById('skuSubtitle').value.trim(),
+        category: document.getElementById('skuCategory').value,
+        homeCategory: document.getElementById('skuCategory').value.toUpperCase(),
+        badge: 'Signature Recipe',
+        catalogBadge: 'FRESH BATCH',
+        catalogBadgeStyle: 'gold',
+        packaging: document.getElementById('skuPackaging').value,
+        netWeight: document.getElementById('skuPackaging').value.split(' ')[0],
+        price: Number(document.getElementById('skuPrice').value) || 45000,
+        rating: '5.0',
+        reviews: 12,
+        stock: Number(document.getElementById('skuStock').value) || 25,
+        stockCap: 60,
+        statusLabel: 'Fresh Batch',
+        catalogStockLabel: 'In Stock (Kitchen Ready)',
+        heatLevel: selectedHeat,
+        heatScale: selectedHeat.split('•')[0].trim(),
+        description: document.getElementById('skuDesc').value.trim(),
+        composition: document.getElementById('skuDesc').value.trim(),
+        image: selectedImage,
+        gallery: [selectedImage]
+      };
+
+      const idx = products.findIndex(p => p.id === slug);
+      if (idx >= 0) products[idx] = { ...products[idx], ...item };
+      else products.push(item);
+
+      localStorage.setItem('primaQoeCatalog', JSON.stringify(products));
+      window.location.href = 'admin-catalog.html';
+    }
+
+    document.getElementById('topPublishBtn').addEventListener('click', publishSku);
+    document.getElementById('bottomPublishBtn').addEventListener('click', publishSku);
+    document.getElementById('saveDraftBtn').addEventListener('click', () => {
+      localStorage.setItem('primaQoeSkuDraft', JSON.stringify({
+        name: document.getElementById('skuName').value,
+        price: document.getElementById('skuPrice').value
+      }));
+      alert('Formulation draft saved to Master Chef session cache.');
+    });
+  </script>
+</body>
+</html>

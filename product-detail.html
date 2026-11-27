@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Detail — PRIMA QOE Artisanal Gastronomy</title>
+  <style>
+    :root {
+      --bg-void: #0b0b0c;
+      --bg-surface: #18181a;
+      --bg-surface-2: #212124;
+      --gold: #e5c158;
+      --gold-bright: #f2d06b;
+      --gold-tint: rgba(229, 193, 88, 0.14);
+      --gold-border: rgba(229, 193, 88, 0.25);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --text-primary: #f5f4f0;
+      --text-secondary: #a8a49c;
+      --text-muted: #76726a;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --radius-pill: 999px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Roboto', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg-void);
+      color: var(--text-primary);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    button { font-family: inherit; }
+
+    .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+    /* Header */
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(14, 14, 15, 0.92); backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .topbar-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 20px; height: 76px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-logo {
+      width: 42px; height: 42px; border-radius: 50%; object-fit: cover;
+      border: 2px solid var(--gold); background: #fff;
+    }
+    .brand-name { font-size: 16px; font-weight: 700; letter-spacing: 0.08em; color: var(--gold); }
+    .brand-sub { font-size: 10px; letter-spacing: 0.1em; color: var(--text-secondary); text-transform: uppercase; }
+    .nav-pills {
+      display: flex; align-items: center; gap: 6px;
+      background: var(--bg-surface); padding: 5px;
+      border-radius: var(--radius-pill); border: 1px solid var(--border-subtle);
+    }
+    .nav-pill { padding: 8px 18px; border-radius: var(--radius-pill); font-size: 13px; color: var(--text-secondary); }
+    .nav-pill.active { background: var(--gold-tint); color: var(--gold); border: 1px solid var(--gold-border); }
+    .header-right { display: flex; align-items: center; gap: 10px; }
+    .btn-admin {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 8px 14px; border-radius: var(--radius-pill);
+      background: var(--bg-surface-2); border: 1px solid var(--gold-border);
+      font-size: 12px; font-weight: 600;
+    }
+    .avatar-chip { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; border: 1.5px solid var(--gold); background: #fff; }
+
+    /* Breadcrumb Bar */
+    .crumb-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; padding: 22px 0 20px;
+    }
+    .crumb-left { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-secondary); }
+    .crumb-left strong { color: var(--gold); }
+    .reserve-tag {
+      font-size: 10px; font-weight: 700; padding: 3px 8px;
+      border-radius: var(--radius-pill); background: var(--bg-surface);
+      border: 1px solid var(--gold-border); color: var(--gold); text-transform: uppercase;
+    }
+    .btn-return {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 14px; border-radius: var(--radius-pill);
+      background: var(--bg-surface); border: 1px solid var(--border-subtle);
+      font-size: 12px; color: var(--text-primary);
+    }
+    .btn-return:hover { border-color: var(--gold-border); color: var(--gold); }
+
+    /* Main Detail Layout */
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 0.92fr 1.15fr;
+      gap: 28px;
+      align-items: start;
+      margin-bottom: 32px;
+    }
+
+    .panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+    }
+    .panel + .panel { margin-top: 18px; }
+
+    .media-top-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 14px; font-size: 11px;
+    }
+    .pill-gold-outline {
+      padding: 4px 10px; border-radius: var(--radius-pill);
+      background: var(--gold-tint); border: 1px solid var(--gold-border);
+      color: var(--gold); font-weight: 600;
+    }
+    .main-photo-box {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: #101011;
+      aspect-ratio: 1 / 1;
+      margin-bottom: 14px;
+    }
+    .main-photo-box img {
+      width: 100%; height: 100%; object-fit: cover;
+    }
+    .thumb-strip {
+      display: flex; gap: 10px; margin-bottom: 14px;
+    }
+    .thumb-btn {
+      width: 60px; height: 60px; border-radius: 10px; overflow: hidden;
+      border: 2px solid transparent; padding: 0; background: #111; cursor: pointer;
+    }
+    .thumb-btn.active { border-color: var(--gold); }
+    .thumb-btn img { width: 100%; height: 100%; object-fit: cover; }
+
+    .spec-trio {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px;
+    }
+    .spec-box {
+      background: #121213; border: 1px solid var(--border-subtle);
+      border-radius: 12px; padding: 10px 8px; text-align: center;
+    }
+    .spec-box strong { display: block; font-size: 11px; color: var(--gold); margin-bottom: 2px; }
+    .spec-box span { display: block; font-size: 10px; color: var(--text-secondary); }
+
+    .terroir-card {
+      display: flex; align-items: flex-start; gap: 14px;
+    }
+    .terroir-icon {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: var(--gold-tint); border: 1px solid var(--gold-border);
+      display: grid; place-items: center; color: var(--gold); flex-shrink: 0;
+    }
+    .terroir-card h3 { font-size: 14px; margin-bottom: 4px; }
+    .terroir-card p { font-size: 12px; color: var(--text-secondary); }
+
+    /* Right Column Info */
+    .info-header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start;
+      gap: 16px; margin-bottom: 14px;
+    }
+    .batch-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 12px; border-radius: var(--radius-pill);
+      background: var(--gold-tint); border: 1px solid var(--gold-border);
+      font-size: 11px; color: var(--gold); font-weight: 600;
+    }
+    .price-block { text-align: right; }
+    .price-block small { display: block; font-size: 10px; letter-spacing: 0.08em; color: var(--text-muted); text-transform: uppercase; }
+    .price-block strong { font-size: 26px; color: var(--gold); font-weight: 700; }
+
+    .product-title { font-size: 28px; font-weight: 700; line-height: 1.2; margin-bottom: 6px; }
+    .product-subtitle { font-size: 13px; color: var(--text-secondary); margin-bottom: 14px; }
+
+    .benefit-row {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px;
+    }
+    .benefit-pill {
+      padding: 5px 12px; border-radius: var(--radius-pill);
+      background: #121213; border: 1px solid var(--border-subtle);
+      font-size: 11px; color: var(--text-primary);
+    }
+
+    .comp-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+    }
+    .comp-box {
+      background: #121213; border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md); padding: 14px;
+    }
+    .comp-box h4 { font-size: 12px; color: var(--gold); margin-bottom: 8px; }
+    .comp-box p, .comp-box li { font-size: 12px; color: var(--text-secondary); }
+    .comp-box ul { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+
+    /* Concierge Order Formulator */
+    .formulator-head {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .formulator-title { display: flex; align-items: center; gap: 10px; }
+    .formulator-title h2 { font-size: 16px; font-weight: 700; }
+    .formulator-title p { font-size: 11px; color: var(--text-secondary); }
+    .step-badge {
+      font-size: 11px; padding: 4px 10px; border-radius: var(--radius-pill);
+      background: #121213; border: 1px solid var(--border-subtle); color: var(--text-secondary);
+    }
+
+    .qty-total-row {
+      background: #121213; border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md); padding: 16px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 16px; margin-bottom: 16px;
+    }
+    .qty-label { font-size: 11px; color: var(--text-secondary); margin-bottom: 8px; }
+    .stepper {
+      display: inline-flex; align-items: center; gap: 14px;
+      background: var(--bg-surface); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-pill); padding: 6px 10px;
+    }
+    .step-btn {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: var(--bg-surface-2); border: 1px solid var(--border-subtle);
+      color: var(--text-primary); font-size: 16px; font-weight: 700; cursor: pointer;
+    }
+    .step-btn:hover { border-color: var(--gold); color: var(--gold); }
+    .qty-value { font-size: 17px; font-weight: 700; min-width: 24px; text-align: center; }
+
+    .total-box { text-align: right; }
+    .total-box small { display: block; font-size: 11px; color: var(--text-secondary); }
+    .total-box strong { display: block; font-size: 24px; color: var(--gold); }
+    .total-box span { font-size: 11px; color: var(--text-muted); }
+
+    .preview-label-row {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 11px; color: var(--text-secondary); margin-bottom: 8px;
+    }
+    .preview-box {
+      position: relative;
+      background: #0d0d0e;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 12px;
+      color: #d6d3cb;
+      white-space: pre-line;
+      margin-bottom: 16px;
+    }
+    .preview-tag {
+      position: absolute; top: 10px; right: 12px;
+      font-size: 10px; padding: 3px 8px; border-radius: 6px;
+      background: var(--bg-surface); border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+    }
+
+    .btn-wa-order {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      width: 100%; padding: 14px 20px; border-radius: var(--radius-pill);
+      background: var(--gold); color: #141414; font-size: 15px; font-weight: 700;
+      border: none; cursor: pointer; margin-bottom: 12px;
+      transition: background 0.2s ease;
+    }
+    .btn-wa-order:hover { background: var(--gold-bright); }
+    .wa-pill-tag {
+      font-size: 11px; padding: 2px 8px; border-radius: var(--radius-pill);
+      background: rgba(0, 0, 0, 0.14);
+    }
+    .formulator-links {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 11px; color: var(--text-secondary); margin-bottom: 14px;
+    }
+    .formulator-links a:hover { color: var(--gold); }
+    .friction-note {
+      background: #121213; border: 1px solid var(--border-subtle);
+      border-radius: 12px; padding: 12px 14px; font-size: 11px; color: var(--text-secondary);
+    }
+    .friction-note strong { color: var(--text-primary); }
+
+    /* Bottom Guarantee Banner */
+    .guarantee-banner {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 18px 22px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 16px; margin-bottom: 48px;
+    }
+    .guarantee-left { display: flex; align-items: center; gap: 14px; }
+    .guarantee-left h3 { font-size: 15px; margin-bottom: 2px; }
+    .guarantee-left p { font-size: 12px; color: var(--text-secondary); }
+    .btn-heritage {
+      padding: 9px 18px; border-radius: var(--radius-pill);
+      background: var(--bg-surface-2); border: 1px solid var(--border-subtle);
+      font-size: 12px; font-weight: 600;
+    }
+    .btn-heritage:hover { border-color: var(--gold-border); color: var(--gold); }
+
+    /* Switcher strip for other SKUs */
+    .related-strip { margin-bottom: 42px; }
+    .related-title { font-size: 14px; font-weight: 700; color: var(--gold); margin-bottom: 12px; }
+    .related-row { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+    .related-chip {
+      background: var(--bg-surface); border: 1px solid var(--border-subtle);
+      border-radius: 12px; padding: 8px; text-align: center; font-size: 11px;
+      transition: border-color 0.2s ease;
+    }
+    .related-chip.active, .related-chip:hover { border-color: var(--gold); color: var(--gold); }
+    .related-chip img { width: 100%; height: 64px; object-fit: cover; border-radius: 8px; margin-bottom: 6px; }
+
+    /* Footer */
+    footer { background: #0a0a0b; border-top: 1px solid var(--border-subtle); padding: 42px 0 24px; }
+    .footer-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 28px; padding-bottom: 26px; border-bottom: 1px solid var(--border-subtle); }
+    .footer-brand-title { font-size: 16px; font-weight: 700; color: var(--gold); margin-bottom: 10px; }
+    .footer-text { font-size: 12px; color: var(--text-secondary); margin-bottom: 8px; }
+    .footer-col h4 { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 12px; }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 12px; color: var(--text-secondary); }
+    .footer-links a:hover { color: var(--gold); }
+    .footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-top: 18px; font-size: 11px; color: var(--text-muted); }
+
+    @media (max-width: 960px) {
+      .detail-grid, .comp-grid { grid-template-columns: 1fr; }
+      .related-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .topbar-inner { flex-wrap: wrap; height: auto; padding: 12px 0; }
+      .nav-pills { order: 3; width: 100%; justify-content: center; overflow-x: auto; }
+      .related-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/images/logo_prima_qoe.jpg" alt="PRIMA QOE Logo" class="brand-logo" />
+        <div>
+          <div class="brand-name">PRIMA QOE</div>
+          <div class="brand-sub">Artisanal Gastronomy</div>
+        </div>
+      </a>
+
+      <nav class="nav-pills" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-pill">Home</a>
+        <a href="products.html" class="nav-pill active">Product</a>
+        <a href="about.html" class="nav-pill">About Us</a>
+        <a href="contact.html" class="nav-pill">Contact</a>
+      </nav>
+
+      <div class="header-right">
+        <a href="admin-login.html" class="btn-admin">Admin Suite</a>
+        <img src="assets/images/logo_prima_qoe.jpg" alt="Brand" class="avatar-chip" />
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="crumb-bar">
+      <div class="crumb-left">
+        <a href="products.html">Products</a> &rsaquo; <strong id="crumbProductName">Sambal Kecombrang Original</strong>
+        <span class="reserve-tag">Reserve Edition</span>
+      </div>
+      <a href="products.html" class="btn-return">&larr; Return to Catalog</a>
+    </div>
+
+    <div class="detail-grid">
+      <div>
+        <div class="panel">
+          <div class="media-top-bar">
+            <span class="pill-gold-outline" id="sealBadge">&check; Airtight Gold Lid Glass</span>
+            <span id="weightBadge">200g Net Wt</span>
+          </div>
+
+          <div class="main-photo-box">
+            <img id="mainProductImg" src="assets/images/sambal_original.png" alt="Product Preview" />
+          </div>
+
+          <div class="thumb-strip" id="thumbStrip"></div>
+
+          <div class="spec-trio">
+            <div class="spec-box">
+              <strong>Zero</strong>
+              <span>Chemical Additives</span>
+            </div>
+            <div class="spec-box">
+              <strong>Cold-Pressed</strong>
+              <span>Coconut Oil Infused</span>
+            </div>
+            <div class="spec-box">
+              <strong id="specHeatScale">Level 3 of 5</strong>
+              <span>Sensory Heat Scale</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel terroir-card">
+          <div class="terroir-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/></svg>
+          </div>
+          <div>
+            <h3>Artisanal Botanical Terroir</h3>
+            <p>Harvested daily from volcanic hill soil farms in West Java. Preserves delicate citrus-floral notes of unblemished kecombrang buds.</p>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="panel">
+          <div class="info-header">
+            <span class="batch-pill">&bull; Batch #24 &bull; Small Batch Cooked Daily</span>
+            <div class="price-block">
+              <small>Direct Concierge Price</small>
+              <strong id="productPrice">Rp 45,000</strong>
+            </div>
+          </div>
+
+          <h1 class="product-title" id="productTitle">Sambal Kecombrang Original</h1>
+          <p class="product-subtitle" id="productSubtitle">Wild Torch Ginger Infused Relish &bull; Premium 200g Reusable Vacuum Glass Jar</p>
+
+          <div class="benefit-row">
+            <span class="benefit-pill">100% Natural Botanicals</span>
+            <span class="benefit-pill">Zero Preservatives &amp; MSG</span>
+            <span class="benefit-pill">Cooked in Small Copper Woks</span>
+          </div>
+
+          <div class="comp-grid">
+            <div class="comp-box">
+              <h4>Culinary Composition</h4>
+              <p id="productComposition"></p>
+            </div>
+            <div class="comp-box">
+              <h4>Shelf Life &amp; Care</h4>
+              <ul>
+                <li><strong>Sealed:</strong> 3 months ambient room storage.</li>
+                <li><strong>Opened:</strong> 3-4 weeks chilled, use clean dry spoon.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="formulator-head">
+            <div class="formulator-title">
+              <div class="terroir-icon">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              </div>
+              <div>
+                <h2>Concierge Order Formulator</h2>
+                <p>Instant WhatsApp checkout with no cumbersome cart registrations</p>
+              </div>
+            </div>
+            <span class="step-badge">Step 1 of 1</span>
+          </div>
+
+          <div class="qty-total-row">
+            <div>
+              <div class="qty-label">Select Order Quantity:</div>
+              <div class="stepper">
+                <button type="button" class="step-btn" id="qtyMinus">-</button>
+                <span class="qty-value" id="qtyValue">2</span>
+                <button type="button" class="step-btn" id="qtyPlus">+</button>
+              </div>
+            </div>
+            <div class="total-box">
+              <small>Order Total (Excl. Shipping):</small>
+              <strong id="orderTotal">Rp 90.000</strong>
+              <span id="totalBreakdown">(2 pcs &times; Rp 45,000)</span>
+            </div>
+          </div>
+
+          <div class="preview-label-row">
+            <span>Real-Time Concierge Message Dispatch Preview</span>
+            <span>Syncs Live</span>
+          </div>
+
+          <div class="preview-box" id="messagePreview">
+            <span class="preview-tag">Encrypted wa.me Dispatch</span>
+            <span id="previewText"></span>
+          </div>
+
+          <button type="button" class="btn-wa-order" id="waOrderBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            Order via WhatsApp Now
+            <span class="wa-pill-tag">wa.me</span>
+          </button>
+
+          <div class="formulator-links">
+            <a href="products.html">&larr; Back to Complete Catalog</a>
+            <span>&bull; Instant Kitchen Dispatch Verification</span>
+          </div>
+
+          <div class="friction-note">
+            <strong>Zero internal cart friction.</strong> All orders are verified directly by our kitchen concierge. Courier options (Instant, Same-Day, or Next-Day chilled cargo) calculated during WhatsApp chat based on your delivery postal code.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="related-strip">
+      <div class="related-title">Switch Artisanal Formulation</div>
+      <div class="related-row" id="relatedRow"></div>
+    </div>
+
+    <div class="guarantee-banner">
+      <div class="guarantee-left">
+        <div class="terroir-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div>
+          <h3>Prima Qoe Slow-Craft Guarantee</h3>
+          <p>Every jar is vacuum sealed immediately following small-batch wok reduction. Unopened jars retain fresh botanical aroma for 90 days at ambient room temperature.</p>
+        </div>
+      </div>
+      <a href="about.html" class="btn-heritage">Read Our Heritage</a>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand-title">PRIMA QOE</div>
+          <p class="footer-text">Bespoke artisanal gastronomy, private dining selections, and luxury epicurean pantry goods.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Curations</h4>
+          <ul class="footer-links">
+            <li><a href="products.html">Artisanal Sambal Reserve</a></li>
+            <li><a href="products.html">Crispy Savory Snacks</a></li>
+            <li><a href="products.html">Seasonal Gift Vault</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Concierge</h4>
+          <ul class="footer-links">
+            <li><a href="https://wa.me/6281288997700" target="_blank" rel="noopener">Direct WhatsApp Order</a></li>
+            <li><a href="contact.html">Private Event Catering</a></li>
+            <li><a href="contact.html">Bespoke Custom Orders</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Atelier</h4>
+          <p class="footer-text">By Appointment Only<br/>Jl. Senopati Raya No. 42, Jakarta<br/>concierge@primaqoe.luxury</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2025 PRIMA QOE Artisanal Gastronomy. All rights reserved.</span>
+        <span>Privacy Policy &bull; Terms of Service &bull; Purity Certificate</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const DEFAULT_PRODUCTS = [
+      {
+        id: 'sambal-kecombrang-original',
+        sku: 'SKU-KC-01',
+        name: 'Sambal Kecombrang Original',
+        subtitle: 'Wild Torch Ginger Infused Relish • Premium 200g Reusable Vacuum Glass Jar',
+        category: 'Artisanal Sambal',
+        packaging: '200g Glass Jar',
+        netWeight: '200g',
+        price: 45000,
+        heatScale: 'Level 3 of 5',
+        composition: 'Hand-sliced fresh wild torch ginger petals (Etlingera elatior), sun-ripened red bird\'s eye chillies, shallots, sea salt, Indonesian palm sugar, and pure slow-rendered coconut oil.',
+        image: 'assets/images/sambal_original.png',
+        gallery: ['assets/images/sambal_original.png', 'assets/images/sambal_original_studio.jpg']
+      },
+      {
+        id: 'sambal-kecombrang-cumi-asin',
+        sku: 'SKU-KC-02',
+        name: 'Sambal Kecombrang Cumi Asin',
+        subtitle: 'Wild Torch Ginger Infused Relish • Premium 200g Reusable Vacuum Glass Jar',
+        category: 'Artisanal Sambal',
+        packaging: '200g Glass Jar',
+        netWeight: '200g',
+        price: 55000,
+        heatScale: 'Level 4 of 5',
+        composition: 'Hand-sliced fresh wild torch ginger petals, tender salted baby squid, sun-ripened red bird\'s eye chillies, shallots, sea salt, and slow-rendered coconut oil.',
+        image: 'assets/images/sambal_cumi_asin.png',
+        gallery: ['assets/images/sambal_cumi_asin.png', 'assets/images/sambal_original_studio.jpg']
+      },
+      {
+        id: 'sambal-kecombrang-teri-medan',
+        sku: 'SKU-KC-03',
+        name: 'Sambal Kecombrang Teri Medan',
+        subtitle: 'Wild Torch Ginger Infused Relish • Premium 200g Reusable Vacuum Glass Jar',
+        category: 'Artisanal Sambal',
+        packaging: '200g Glass Jar',
+        netWeight: '200g',
+        price: 50000,
+        heatScale: 'Level 3 of 5',
+        composition: 'Crispy sun-dried North Sumatran Teri Medan, hand-sliced wild torch ginger petals, shallots, bird\'s eye chillies, palm sugar, and coconut oil.',
+        image: 'assets/images/sambal_teri_medan.png',
+        gallery: ['assets/images/sambal_teri_medan.png']
+      },
+      {
+        id: 'kentang-mustofa-balado-caramel',
+        sku: 'SKU-SN-01',
+        name: 'Kentang Mustofa Balado Caramel',
+        subtitle: 'Dieng Highland Hand-Cut Potatoes • Stay-Crisp 180g Gourmet Pouch',
+        category: 'Crispy Savory Snacks',
+        packaging: '180g Pouch',
+        netWeight: '180g',
+        price: 38000,
+        heatScale: 'Level 2 of 5',
+        composition: 'Dieng highland needle-cut potatoes, caramelized palm sugar glaze, red chili reduction, toasted garlic, and crispy kaffir lime leaves.',
+        image: 'assets/images/kentang_mustofa.png',
+        gallery: ['assets/images/kentang_mustofa.png', 'assets/images/snack_spicy_peanuts.jpg']
+      },
+      {
+        id: 'crispy-garlic-tempeh-sticks',
+        sku: 'SKU-SN-02',
+        name: 'Crispy Garlic Tempeh Sticks',
+        subtitle: 'Non-GMO Fermented Soya • Twice-Fried Artisanal 150g Pouch',
+        category: 'Crispy Savory Snacks',
+        packaging: '150g Pouch',
+        netWeight: '150g',
+        price: 35000,
+        heatScale: 'Level 1 of 5',
+        composition: 'Artisanal fermented non-GMO soybeans, roasted garlic chips, coriander seeds, sea salt, and pure coconut oil.',
+        image: 'assets/images/tempeh_sticks.png',
+        gallery: ['assets/images/tempeh_sticks.png', 'assets/images/snack_cheese_crackers.jpg']
+      },
+      {
+        id: 'signature-royal-gourmet-hamper',
+        sku: 'SKU-HM-01',
+        name: 'Signature Royal Gourmet Hamper',
+        subtitle: '4-Piece Curated Collection • Custom Black & Gold Keepsake Box',
+        category: 'Signature Bundles',
+        packaging: '4-Piece Curated Set',
+        netWeight: '730g',
+        price: 165000,
+        heatScale: 'Curated Set',
+        composition: 'Sambal Kecombrang Original (200g), Sambal Cumi Asin (200g), Kentang Mustofa (180g), Crispy Garlic Tempeh (150g), brass tasting spoons, and wax-sealed greeting card.',
+        image: 'assets/images/royal_hamper.png',
+        gallery: ['assets/images/royal_hamper.png', 'assets/images/prima_qoe_coffee.jpg']
+      }
+    ];
+
+    function getProducts() {
+      const saved = localStorage.getItem('primaQoeCatalog');
+      if (saved) {
+        try {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        } catch (e) {}
+      }
+      return DEFAULT_PRODUCTS;
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const products = getProducts();
+    const product = products.find((p) => p.id === params.get('id')) || products[0];
+
+    let quantity = 2;
+
+    function formatComma(num) { return Number(num || 0).toLocaleString('en-US'); }
+    function formatDot(num) { return Number(num || 0).toLocaleString('id-ID'); }
+
+    function updateOrderUI() {
+      const total = quantity * Number(product.price || 0);
+      document.getElementById('qtyValue').textContent = quantity;
+      document.getElementById('orderTotal').textContent = `Rp ${formatDot(total)}`;
+      document.getElementById('totalBreakdown').textContent = `(${quantity} pcs × Rp ${formatComma(product.price)})`;
+
+      const message =
+        `Hello, I would like to order the following product:\n` +
+        `Product: ${product.name}\n` +
+        `Quantity: ${quantity} pcs\n` +
+        `Order Total: Rp ${formatDot(total)}\n\n` +
+        `Please provide further information about delivery and payment. Thank you!`;
+
+      document.getElementById('previewText').textContent = message;
+    }
+
+    function initPage() {
+      document.title = `${product.name} — PRIMA QOE`;
+      document.getElementById('crumbProductName').textContent = product.name;
+      document.getElementById('productTitle').textContent = product.name;
+      document.getElementById('productSubtitle').textContent = product.subtitle || product.description;
+      document.getElementById('productPrice').textContent = `Rp ${formatComma(product.price)}`;
+      document.getElementById('productComposition').textContent = product.composition || product.description;
+      document.getElementById('weightBadge').textContent = `${product.netWeight || '200g'} Net Wt`;
+      document.getElementById('specHeatScale').textContent = product.heatScale || 'Level 3 of 5';
+      document.getElementById('sealBadge').textContent = product.packaging && product.packaging.includes('Pouch')
+        ? '✓ Stay-Crisp Ziplock Pouch'
+        : (product.packaging && product.packaging.includes('Set') ? '✓ Luxury Keepsake Box' : '✓ Airtight Gold Lid Glass');
+
+      const mainImg = document.getElementById('mainProductImg');
+      mainImg.src = product.image;
+      mainImg.alt = product.name;
+
+      const gallery = (product.gallery && product.gallery.length) ? product.gallery : [product.image];
+      const strip = document.getElementById('thumbStrip');
+      strip.innerHTML = gallery.map((src, idx) => `
+        <button type="button" class="thumb-btn ${idx === 0 ? 'active' : ''}" data-src="${src}">
+          <img src="${src}" alt="Gallery view ${idx + 1}" />
+        </button>
+      `).join('');
+      strip.querySelectorAll('.thumb-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          mainImg.src = btn.getAttribute('data-src');
+          strip.querySelectorAll('.thumb-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+        });
+      });
+
+      const relRow = document.getElementById('relatedRow');
+      relRow.innerHTML = products.slice(0, 6).map((item) => `
+        <a href="product-detail.html?id=${encodeURIComponent(item.id)}" class="related-chip ${item.id === product.id ? 'active' : ''}">
+          <img src="${item.image}" alt="${item.name}" />
+          <div>${item.name}</div>
+        </a>
+      `).join('');
+
+      updateOrderUI();
+    }
+
+    document.getElementById('qtyMinus').addEventListener('click', () => {
+      if (quantity > 1) {
+        quantity--;
+        updateOrderUI();
+      }
+    });
+    document.getElementById('qtyPlus').addEventListener('click', () => {
+      if (quantity < 99) {
+        quantity++;
+        updateOrderUI();
+      }
+    });
+
+    document.getElementById('waOrderBtn').addEventListener('click', () => {
+      const msg = document.getElementById('previewText').textContent;
+      const logs = JSON.parse(localStorage.getItem('primaQoeOrders') || '[]');
+      logs.unshift({
+        id: '#PQ-' + Math.floor(8842 + Math.random() * 100),
+        customer: 'WhatsApp Direct Guest',
+        channel: 'Product Detail Formulator',
+        item: `${quantity}x ${product.name}`,
+        total: quantity * Number(product.price || 0),
+        status: 'Pending Concierge'
+      });
+      localStorage.setItem('primaQoeOrders', JSON.stringify(logs.slice(0, 20)));
+      window.open(`https://wa.me/6281288997700?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+    });
+
+    initPage();
+  </script>
+</body>
+</html>

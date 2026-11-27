@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Operations Workspace — PRIMA QOE Admin</title>
+  <style>
+    :root {
+      --bg-void: #0b0b0c;
+      --bg-sidebar: #111113;
+      --bg-surface: #18181a;
+      --bg-surface-2: #212124;
+      --gold: #e5c158;
+      --gold-bright: #f2d06b;
+      --gold-tint: rgba(229, 193, 88, 0.14);
+      --gold-border: rgba(229, 193, 88, 0.28);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --text-primary: #f5f4f0;
+      --text-secondary: #a8a49c;
+      --text-muted: #76726a;
+      --green: #34d399;
+      --radius-md: 16px;
+      --radius-lg: 20px;
+      --radius-pill: 999px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Roboto', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg-void); color: var(--text-primary); min-height: 100vh;
+      display: flex;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input { font-family: inherit; }
+
+    /* Sidebar */
+    .sidebar {
+      width: 248px; flex-shrink: 0;
+      background: var(--bg-sidebar); border-right: 1px solid var(--border-subtle);
+      display: flex; flex-direction: column; justify-content: space-between;
+      padding: 20px 14px;
+    }
+    .sb-brand { display: flex; align-items: center; gap: 10px; padding: 4px 8px 16px; }
+    .sb-brand img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 2px solid var(--gold); background: #fff; }
+    .sb-brand strong { display: block; font-size: 14px; color: var(--gold); letter-spacing: 0.06em; }
+    .sb-brand span { display: block; font-size: 10px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; }
+    .sb-status {
+      padding: 8px 12px; border-radius: 10px; background: #17171a;
+      border: 1px solid var(--border-subtle); font-size: 11px; color: var(--text-primary);
+      display: flex; align-items: center; gap: 8px; margin-bottom: 18px;
+    }
+    .dot-gold { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); }
+    .sb-nav { display: flex; flex-direction: column; gap: 6px; }
+    .sb-link {
+      display: flex; align-items: center; gap: 10px; padding: 11px 14px;
+      border-radius: 12px; font-size: 13px; font-weight: 500; color: var(--text-secondary);
+      transition: all 0.2s ease;
+    }
+    .sb-link:hover { background: var(--bg-surface); color: var(--text-primary); }
+    .sb-link.active {
+      background: var(--gold-tint); color: var(--gold); border: 1px solid var(--gold-border);
+    }
+    .sb-bottom-btn {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 14px; border-radius: 12px; background: var(--bg-surface);
+      border: 1px solid var(--border-subtle); font-size: 12px; font-weight: 600; color: var(--gold);
+    }
+    .sb-bottom-btn:hover { border-color: var(--gold); }
+
+    /* Main Area */
+    .main-wrap { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+    .topbar {
+      height: 64px; padding: 0 28px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex; align-items: center; justify-content: space-between;
+      background: rgba(14, 14, 15, 0.9);
+    }
+    .env-label { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-secondary); display: flex; align-items: center; gap: 8px; }
+    .user-chip { display: flex; align-items: center; gap: 12px; text-align: right; }
+    .user-chip strong { display: block; font-size: 12px; }
+    .user-chip span { display: block; font-size: 11px; color: var(--text-muted); }
+    .user-chip img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; border: 1.5px solid var(--gold); background: #fff; }
+
+    .content { padding: 24px 28px 40px; }
+    .crumb { font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+    .crumb span { color: var(--text-muted); }
+
+    .ws-head {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 16px; margin-bottom: 18px;
+    }
+    .ws-title-row { display: flex; align-items: center; gap: 12px; }
+    .ws-title-row h1 { font-size: 28px; font-weight: 700; line-height: 1.1; }
+    .v-badge { font-size: 10px; padding: 4px 10px; border-radius: 8px; background: var(--bg-surface); border: 1px solid var(--gold-border); color: var(--gold); }
+    .ws-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .search-mini {
+      background: var(--bg-surface); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-pill); padding: 8px 14px; font-size: 12px; color: var(--text-primary);
+      width: 230px; outline: none;
+    }
+    .status-chip {
+      padding: 8px 14px; border-radius: var(--radius-pill); background: var(--bg-surface);
+      border: 1px solid var(--border-subtle); font-size: 12px; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .status-chip strong { color: var(--gold); }
+    .chef-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 5px 12px; border-radius: var(--radius-pill);
+      background: var(--bg-surface); border: 1px solid var(--border-subtle); font-size: 11px;
+    }
+    .chef-pill img { width: 24px; height: 24px; border-radius: 50%; background: #fff; }
+
+    /* Sub Navigation Bar */
+    .subnav-bar {
+      background: var(--bg-surface); border: 1px solid var(--border-subtle);
+      border-radius: 14px; padding: 6px 10px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      margin-bottom: 22px;
+    }
+    .subnav-left { display: flex; flex-wrap: wrap; gap: 8px; }
+    .subnav-btn {
+      padding: 8px 14px; border-radius: 10px; font-size: 12px; font-weight: 600;
+      color: var(--text-secondary); display: inline-flex; align-items: center; gap: 8px;
+    }
+    .subnav-btn.active { background: #262216; color: var(--gold); border: 1px solid var(--gold-border); }
+    .new-pill { font-size: 10px; padding: 2px 7px; border-radius: 999px; background: var(--gold); color: #141414; font-weight: 700; }
+    .logout-link { color: #f87171; font-size: 12px; font-weight: 600; padding: 8px 12px; }
+
+    /* KPI Row */
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-bottom: 20px; }
+    .kpi-card {
+      background: var(--bg-surface); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md); padding: 18px;
+    }
+    .kpi-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
+    .kpi-icon { width: 28px; height: 28px; border-radius: 8px; background: #212124; display: grid; place-items: center; color: var(--gold); }
+    .kpi-val { font-size: 26px; font-weight: 700; margin-bottom: 6px; }
+    .kpi-val.gold { color: var(--gold); }
+    .kpi-sub { font-size: 11px; color: var(--gold); }
+    .kpi-sub.muted { color: var(--text-secondary); }
+
+    /* Middle Grid */
+    .mid-grid { display: grid; grid-template-columns: 1.55fr 0.9fr; gap: 18px; margin-bottom: 20px; }
+    .panel {
+      background: var(--bg-surface); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg); padding: 20px;
+    }
+    .panel-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 16px; }
+    .panel-head h2 { font-size: 17px; margin-bottom: 3px; }
+    .panel-head p { font-size: 12px; color: var(--text-secondary); }
+    .legend { display: flex; align-items: center; gap: 14px; font-size: 11px; color: var(--text-secondary); }
+    .legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .chart-wrap { width: 100%; height: 200px; }
+
+    .dispatch-box { background: #121213; border: 1px solid var(--border-subtle); border-radius: 14px; padding: 16px; margin: 16px 0; }
+    .dispatch-row { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 8px; }
+    .progress-track { height: 8px; border-radius: 999px; background: #26262a; overflow: hidden; margin-bottom: 10px; }
+    .progress-fill { width: 82%; height: 100%; background: var(--gold); border-radius: 999px; }
+    .dispatch-foot { display: flex; justify-content: space-between; font-size: 11px; color: var(--text-muted); }
+    .btn-gold-full {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      width: 100%; padding: 13px 16px; border-radius: 12px;
+      background: var(--gold); color: #141414; font-size: 13px; font-weight: 700;
+    }
+    .btn-gold-full:hover { background: var(--gold-bright); }
+
+    /* Bottom Logs */
+    .logs-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .logs-head h2 { font-size: 16px; }
+    .logs-head a { font-size: 12px; color: var(--gold); font-weight: 600; }
+    .logs-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .log-card {
+      background: #121213; border: 1px solid var(--border-subtle);
+      border-radius: 14px; padding: 14px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .log-left { display: flex; align-items: center; gap: 12px; }
+    .initials {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: var(--gold-tint); border: 1px solid var(--gold-border);
+      display: grid; place-items: center; font-size: 12px; font-weight: 700; color: var(--gold);
+    }
+    .log-left strong { display: block; font-size: 13px; }
+    .log-left span { display: block; font-size: 11px; color: var(--text-secondary); }
+    .log-right { text-align: right; }
+    .badge-status {
+      display: inline-block; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 6px;
+      background: rgba(52, 211, 153, 0.14); color: var(--green); margin-bottom: 4px;
+    }
+    .badge-status.gold { background: var(--gold-tint); color: var(--gold); }
+    .log-amount { display: block; font-size: 13px; font-weight: 700; color: var(--gold); }
+
+    @media (max-width: 1024px) {
+      body { flex-direction: column; }
+      .sidebar { width: 100%; flex-direction: row; flex-wrap: wrap; align-items: center; }
+      .sb-nav { flex-direction: row; flex-wrap: wrap; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .mid-grid, .logs-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <aside class="sidebar">
+    <div>
+      <div class="sb-brand">
+        <img src="assets/images/logo_prima_qoe.jpg" alt="PRIMA QOE" />
+        <div>
+          <strong>PRIMA QOE</strong>
+          <span>Admin Workspace</span>
+        </div>
+      </div>
+
+      <div class="sb-status"><span class="dot-gold"></span> Kitchen Operational</div>
+
+      <nav class="sb-nav">
+        <a href="admin-dashboard.html" class="sb-link active">Dashboard Overview</a>
+        <a href="admin-catalog.html" class="sb-link">Batch &amp; Products</a>
+        <a href="#conciergeLogs" class="sb-link">WhatsApp Leads</a>
+        <a href="admin-create-sku.html" class="sb-link">Kitchen Settings &amp; SKU</a>
+      </nav>
+    </div>
+
+    <a href="index.html" class="sb-bottom-btn">View Storefront</a>
+  </aside>
+
+  <div class="main-wrap">
+    <header class="topbar">
+      <div class="env-label">&gt;_ ADMINISTRATIVE SECURE ENVIRONMENT</div>
+      <div class="user-chip">
+        <div>
+          <strong>Kitchen Manager</strong>
+          <span>concierge@primaqoe.com</span>
+        </div>
+        <img src="assets/images/logo_prima_qoe.jpg" alt="Chef Avatar" />
+      </div>
+    </header>
+
+    <main class="content">
+      <div class="crumb">ADMIN SUITE &rsaquo; <span>STORE OPERATIONS &amp; INVENTORY</span></div>
+
+      <div class="ws-head">
+        <div class="ws-title-row">
+          <h1>Operations Workspace</h1>
+          <span class="v-badge">v2.4 Live</span>
+        </div>
+        <div class="ws-tools">
+          <input type="text" class="search-mini" id="dashSearch" placeholder="Search SKU, batch, order #..." />
+          <div class="status-chip"><span class="dot-gold"></span> Concierge: <strong>Online</strong></div>
+          <div class="chef-pill">
+            <img src="assets/images/logo_prima_qoe.jpg" alt="Head Chef" />
+            <div><strong>Head Chef</strong><br/><span style="color:var(--text-muted);font-size:10px;">Super Admin</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="subnav-bar">
+        <div class="subnav-left">
+          <a href="admin-dashboard.html" class="subnav-btn active">Dashboard Overview</a>
+          <a href="#conciergeLogs" class="subnav-btn">Recorded Orders <span class="new-pill">4 New</span></a>
+          <a href="admin-catalog.html" class="subnav-btn">Products Catalog</a>
+        </div>
+        <a href="admin-logout.html" class="logout-link">Log Out</a>
+      </div>
+
+      <section class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-top"><span>Total Products</span><div class="kpi-icon">&#9635;</div></div>
+          <div class="kpi-val" id="kpiTotalProducts">18 Active</div>
+          <div class="kpi-sub">+2 In Development Batch</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-top"><span>Recorded Orders</span><div class="kpi-icon">&#9776;</div></div>
+          <div class="kpi-val" id="kpiInquiries">142 Inquiries</div>
+          <div class="kpi-sub muted">&check; Verified via WhatsApp Concierge</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-top"><span>Estimated Revenue</span><div class="kpi-icon">&#8377;</div></div>
+          <div class="kpi-val gold">Rp 14,850,000</div>
+          <div class="kpi-sub muted">Based on recorded orders</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-top"><span>Registered Patrons</span><div class="kpi-icon">&#9786;</div></div>
+          <div class="kpi-val">96 Buyers</div>
+          <div class="kpi-sub muted">+14% repeat loyalty this mo.</div>
+        </div>
+      </section>
+
+      <section class="mid-grid">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>Weekly WhatsApp Order Cadence</h2>
+              <p>Dispatched jar volume over the current 7-day culinary cycle</p>
+            </div>
+            <div class="legend">
+              <span class="v-badge" style="border-radius:999px;">Live Sync</span>
+              <span><span class="dot-gold"></span> Artisanal Sambal</span>
+              <span><span class="dot-gold" style="opacity:0.5;"></span> Crispy Snacks</span>
+            </div>
+          </div>
+
+          <div class="chart-wrap">
+            <svg viewBox="0 0 600 180" width="100%" height="100%" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="goldArea" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#e5c158" stop-opacity="0.32" />
+                  <stop offset="100%" stop-color="#e5c158" stop-opacity="0" />
+                </linearGradient>
+              </defs>
+              <path d="M 20 135 C 90 100, 140 105, 195 112 C 260 120, 315 88, 365 62 C 425 26, 465 38, 495 82 C 520 118, 550 72, 580 32 L 580 155 L 20 155 Z" fill="url(#goldArea)" />
+              <path d="M 20 135 C 90 100, 140 105, 195 112 C 260 120, 315 88, 365 62 C 425 26, 465 38, 495 82 C 520 118, 550 72, 580 32" fill="none" stroke="#e5c158" stroke-width="3" />
+              <path d="M 20 148 C 100 124, 150 128, 210 134 C 280 140, 350 114, 415 98 C 470 84, 515 118, 580 86" fill="none" stroke="#a68b3d" stroke-width="1.8" stroke-dasharray="5 5" />
+              <circle cx="20" cy="135" r="4" fill="#e5c158" />
+              <circle cx="195" cy="112" r="4" fill="#e5c158" />
+              <circle cx="365" cy="62" r="4" fill="#e5c158" />
+              <circle cx="580" cy="32" r="5" fill="#f2d06b" />
+              <g fill="#76726a" font-size="11" font-family="Roboto, sans-serif">
+                <text x="14" y="174">Mon</text>
+                <text x="108" y="174">Tue</text>
+                <text x="202" y="174">Wed</text>
+                <text x="296" y="174">Thu</text>
+                <text x="390" y="174">Fri</text>
+                <text x="484" y="174">Sat</text>
+                <text x="530" y="174" fill="#e5c158">Sun (Today)</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>Kitchen Dispatch Status</h2>
+            </div>
+            <img src="assets/images/logo_prima_qoe.jpg" alt="Badge" style="width:32px;height:32px;border-radius:50%;background:#fff;" />
+          </div>
+
+          <div class="dispatch-box">
+            <div class="dispatch-row">
+              <span>Daily Capacity</span>
+              <strong style="color:var(--gold);">82% Utilized</strong>
+            </div>
+            <div class="progress-track"><div class="progress-fill"></div></div>
+            <div class="dispatch-foot">
+              <span>68 Jars Prepped</span>
+              <span>14 Reserved for Delivery</span>
+            </div>
+          </div>
+
+          <a href="admin-create-sku.html" class="btn-gold-full">+ Record New Product SKU</a>
+        </div>
+      </section>
+
+      <section class="panel" id="conciergeLogs">
+        <div class="logs-head">
+          <h2>High-Priority Concierge Logs</h2>
+          <a href="admin-catalog.html">View All 142 Records &rarr;</a>
+        </div>
+        <div class="logs-grid" id="logsGrid"></div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const DEFAULT_LOGS = [
+      {
+        id: '#PQ-8841',
+        customer: 'Budi Santoso',
+        channel: 'WhatsApp VIP',
+        item: '2x Sambal Kecombrang Original',
+        total: 90000,
+        status: 'Dispatched'
+      },
+      {
+        id: '#PQ-8840',
+        customer: 'Clarissa Putri',
+        channel: 'Corporate Gift',
+        item: '1x Cumi Asin, 1x Mustofa',
+        total: 93000,
+        status: 'Payment Verified'
+      }
+    ];
+
+    function initDashboard() {
+      const products = JSON.parse(localStorage.getItem('primaQoeCatalog') || '[]');
+      if (products.length > 0) {
+        document.getElementById('kpiTotalProducts').textContent = `${products.length} Active SKUs`;
+      }
+
+      const storedLogs = JSON.parse(localStorage.getItem('primaQoeOrders') || '[]');
+      const combined = [...storedLogs, ...DEFAULT_LOGS].slice(0, 6);
+      document.getElementById('kpiInquiries').textContent = `${142 + storedLogs.length} Inquiries`;
+
+      renderLogs(combined);
+
+      document.getElementById('dashSearch').addEventListener('input', (e) => {
+        const q = e.target.value.toLowerCase();
+        renderLogs(combined.filter((l) => l.customer.toLowerCase().includes(q) || l.item.toLowerCase().includes(q) || l.id.toLowerCase().includes(q)));
+      });
+    }
+
+    function renderLogs(list) {
+      const grid = document.getElementById('logsGrid');
+      grid.innerHTML = list.map((l) => {
+        const initials = l.customer.split(' ').map((w) => w[0]).join('').slice(0, 2).toUpperCase();
+        const isGold = l.status !== 'Dispatched';
+        return `
+          <div class="log-card">
+            <div class="log-left">
+              <div class="initials">${initials}</div>
+              <div>
+                <strong>${l.customer}</strong>
+                <span>Order ${l.id} &bull; ${l.channel}</span>
+                <span>${l.item}</span>
+              </div>
+            </div>
+            <div class="log-right">
+              <span class="badge-status ${isGold ? 'gold' : ''}">${l.status}</span>
+              <span class="log-amount">Rp ${Number(l.total).toLocaleString('en-US')}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    initDashboard();
+  </script>
+</body>
+</html>
